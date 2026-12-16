@@ -1,0 +1,10 @@
+/* Structure provisoire. Adama intégrera ici les règles de la maquette Figma. */
+body { font-family: system-ui, sans-serif; margin: 2vw; }
+form { display: flex; flex-wrap: wrap; gap: 1rem; }
+select, button { font: inherit; max-width: 100%; }
+#plan { columns: 3 18rem; }
+#plan li, #sorties li { break-inside: avoid; }
+#sorties { columns: 2 20rem; }
+#passages { font-size: 2rem; }
+#passages li { margin-block: 0.5em; }
+footer { margin-top: 2rem; }

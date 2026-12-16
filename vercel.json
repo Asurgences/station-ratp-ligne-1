@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "public",
+  "functions": { "api/info.js": { "includeFiles": "donnees/stations.json" } }
+}
