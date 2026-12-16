@@ -5,7 +5,17 @@ Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités.
 - Anatole développe le serveur et les appels à PRIM dans `backend/`.
 - Adama développe les quatre écrans dans `frontend/`.
 
-Les deux dossiers sont vides. Aucune installation à faire pour le moment.
+## Lancer le serveur local
+
+Avec Node.js installé, ouvrez un terminal dans `backend/`. Lancez `npm ci` pour installer les dépendances, puis `npm start` pour démarrer le serveur.
+
+Ouvrez [localhost:3000](http://localhost:3000/) pour lire « Le serveur fonctionne ! ». Si vous avez défini `PORT` dans `.env`, utilisez ce port. Cette première route fonctionne sans clé PRIM.
+
+## Tester la connexion à PRIM
+
+Avec Node.js 22 ou 24, renseignez `CLE_PRIM` dans le fichier local `.env` à la racine du dépôt, puis redémarrez le serveur. Ouvrez [GET /api/test-prim](http://localhost:3000/api/test-prim). Chaque ouverture interroge le service PRIM de prochains passages pour Châtelet sur la ligne 1 et consomme une requête du quota.
+
+La réponse contient la date de réponse de PRIM et le nombre de passages bruts, toutes directions confondues. Un résultat de zéro reste possible. Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
 
 ## Travailler à deux
 
