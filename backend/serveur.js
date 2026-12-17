@@ -1,6 +1,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const chemin = require("node:path");
+const preparerPassages = require("./passages");
 
 // Le fichier .env se trouve à la racine du dépôt.
 dotenv.config({ path: chemin.join(__dirname, "..", ".env"), quiet: true });
@@ -51,16 +52,7 @@ application.get("/api/test-prim", async (requete, reponse) => {
 
         // Chaque visite PRIM correspond à un passage à Châtelet.
         const visites = suivi.MonitoredStopVisit ?? [];
-        const passages = visites.map((visite) => {
-            const trajet = visite.MonitoredVehicleJourney;
-            const arret = trajet.MonitoredCall;
-
-            return {
-                sens: trajet.DirectionRef?.value ?? null,
-                destination: trajet.DestinationName?.[0]?.value ?? null,
-                heureArriveePrevue: arret?.ExpectedArrivalTime ?? null
-            };
-        });
+        const passages = preparerPassages(visites);
 
         // Sur la ligne 1, Aller mène à La Défense et Retour à Château de Vincennes.
         const quaiA = passages.filter((passage) => passage.sens === "Aller");

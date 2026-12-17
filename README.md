@@ -15,7 +15,7 @@ Ouvrez [localhost:3000](http://localhost:3000/) pour lire « Le serveur fonction
 
 Avec Node.js 22 ou 24, renseignez `CLE_PRIM` dans le fichier local `.env` à la racine du dépôt, puis redémarrez le serveur. Ouvrez [GET /api/test-prim](http://localhost:3000/api/test-prim). Chaque ouverture interroge le service PRIM de prochains passages pour Châtelet sur la ligne 1 et consomme une requête du quota.
 
-La réponse contient la date de réponse de PRIM, le nombre de passages et le tableau `passages`. Chaque élément indique la `destination` du métro et son `heureArriveePrevue` à Châtelet au format ISO 8601. Si PRIM omet une de ces valeurs, elle vaut `null`.
+La réponse contient la date de réponse de PRIM, le nombre de passages et le tableau `passages`. Chaque élément indique la `destination` du métro (ou `null` si inconnue), son `heureArriveePrevue` à Châtelet au format ISO 8601 et son `tempsAttente` en minutes entières. Affichez « Moins de 1 min » pour 0. Le serveur recalcule les durées à chaque requête.
 
 Pour alimenter les deux écrans de Châtelet, utilisez directement les tableaux de la même réponse.
 
@@ -24,9 +24,9 @@ Pour alimenter les deux écrans de Châtelet, utilisez directement les tableaux 
 | `quaiA` | `Aller` | La Défense |
 | `quaiB` | `Retour` | Château de Vincennes |
 
-Le tableau `passages` conserve tous les passages, y compris ceux dont le champ `sens` est absent ou inconnu. Ceux-ci ne sont affectés à aucun quai. `nombrePassages` compte chaque passage une seule fois.
+Le serveur écarte les arrivées passées, les horaires absents ou invalides et les passages annulés. Les passages sans sens connu restent uniquement dans `passages`. `nombrePassages` compte chaque passage retenu une seule fois.
 
-Chaque tableau conserve l’ordre de PRIM. Le premier élément n’est donc pas forcément le prochain métro. Sans passage annoncé, les trois tableaux sont vides et `nombrePassages` vaut 0.
+Les trois tableaux sont triés par heure d’arrivée croissante. Par exemple, `quaiA[0]?.tempsAttente` donne l’attente du prochain métro vers La Défense. Si le quai est vide, cette expression vaut `undefined`. Lancez `node --test` dans `backend/` pour vérifier les calculs hors ligne.
 
 Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
 
