@@ -131,7 +131,13 @@ application.use((requete, reponse) => {
 
 // En local, Node démarre le serveur. En production, Vercel s'en charge.
 if (require.main === module) {
-    application.listen(port, "127.0.0.1", () => {
+    application.listen(port, "127.0.0.1", (erreur) => {
+        if (erreur) {
+            const raison = erreur.code === "EADDRINUSE" ? `Le port ${port} est déjà utilisé.` : erreur.message;
+            console.error("Démarrage impossible.", raison);
+            process.exitCode = 1;
+            return;
+        }
         console.log(`Serveur lancé sur http://localhost:${port}`);
     });
 }
