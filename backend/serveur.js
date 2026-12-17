@@ -56,16 +56,23 @@ application.get("/api/test-prim", async (requete, reponse) => {
             const arret = trajet.MonitoredCall;
 
             return {
+                sens: trajet.DirectionRef?.value ?? null,
                 destination: trajet.DestinationName?.[0]?.value ?? null,
                 heureArriveePrevue: arret?.ExpectedArrivalTime ?? null
             };
         });
 
+        // Sur la ligne 1, Aller mène à La Défense et Retour à Château de Vincennes.
+        const quaiA = passages.filter((passage) => passage.sens === "Aller");
+        const quaiB = passages.filter((passage) => passage.sens === "Retour");
+
         reponse.json({
             message: "PRIM a répondu pour Châtelet, ligne 1.",
             dateReponse: suivi.ResponseTimestamp,
             nombrePassages: passages.length,
-            passages
+            passages,
+            quaiA,
+            quaiB
         });
     } catch (erreur) {
         if (erreur.name === "TimeoutError") {

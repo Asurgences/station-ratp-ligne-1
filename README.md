@@ -17,7 +17,16 @@ Avec Node.js 22 ou 24, renseignez `CLE_PRIM` dans le fichier local `.env` à la 
 
 La réponse contient la date de réponse de PRIM, le nombre de passages et le tableau `passages`. Chaque élément indique la `destination` du métro et son `heureArriveePrevue` à Châtelet au format ISO 8601. Si PRIM omet une de ces valeurs, elle vaut `null`.
 
-Les passages conservent l’ordre de PRIM, toutes directions confondues. Le premier élément n’est donc pas forcément le prochain métro. Sans passage annoncé, le tableau est vide et `nombrePassages` vaut 0.
+Pour alimenter les deux écrans de Châtelet, utilisez directement les tableaux de la même réponse.
+
+| Tableau | Sens PRIM | Direction |
+| --- | --- | --- |
+| `quaiA` | `Aller` | La Défense |
+| `quaiB` | `Retour` | Château de Vincennes |
+
+Le tableau `passages` conserve tous les passages, y compris ceux dont le champ `sens` est absent ou inconnu. Ceux-ci ne sont affectés à aucun quai. `nombrePassages` compte chaque passage une seule fois.
+
+Chaque tableau conserve l’ordre de PRIM. Le premier élément n’est donc pas forcément le prochain métro. Sans passage annoncé, les trois tableaux sont vides et `nombrePassages` vaut 0.
 
 Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
 
