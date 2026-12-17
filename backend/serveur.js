@@ -3,6 +3,7 @@ const dotenv = require("dotenv");
 const chemin = require("node:path");
 const preparerPassages = require("./passages");
 const { stations, trouverStation } = require("./stations");
+const { obtenirTrafic } = require("./trafic");
 
 // Le fichier .env se trouve à la racine du dépôt.
 dotenv.config({ path: chemin.join(__dirname, "..", ".env"), quiet: true });
@@ -24,6 +25,20 @@ application.get("/", (requete, reponse) => {
 
 application.get("/api/stations", (requete, reponse) => {
     reponse.json(stations);
+});
+
+application.get("/api/trafic", async (requete, reponse) => {
+    reponse.set("Cache-Control", "no-store");
+    const indisponible = { etat: "indisponible", erreur: "Info trafic indisponible." };
+    if (!clePrim) return reponse.status(503).json(indisponible);
+
+    try {
+        const trafic = await obtenirTrafic(clePrim);
+        reponse.json(trafic);
+    } catch (erreur) {
+        const code = erreur.name === "TimeoutError" ? 504 : 502;
+        reponse.status(code).json(indisponible);
+    }
 });
 
 application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) => {

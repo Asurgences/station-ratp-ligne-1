@@ -37,6 +37,18 @@ Les trois tableaux sont triés par heure d’arrivée croissante. Par exemple, `
 
 Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
 
+## Info trafic de la ligne 1
+
+[GET /api/trafic](http://localhost:3000/api/trafic) consulte le rapport Navitia de PRIM au chargement, sans paramètre de station. Utilisez le champ `etat` pour choisir le message du troisième écran.
+
+| État | Affichage |
+| --- | --- |
+| `perturbe` | Afficher chaque `message` de `perturbations` et, si disponible, son `titre`. Le champ `effet` contient le code PRIM ou `null`. |
+| `aucune_perturbation_signalee` | Aucune perturbation en cours signalée sur la ligne 1. |
+| `indisponible` | Info trafic indisponible. Même traitement si le serveur est inaccessible ou si la réponse HTTP est en erreur. |
+
+Utilisez `textContent` pour les messages. La date de consultation est en UTC. Les alertes futures, terminées ou étiquetées « Ascenseur » sont exclues. Une alerte de station sans précision de ligne est retenue si PRIM la rattache au rapport de la ligne 1 et à une de ses stations. Les erreurs 502, 503 et 504 ne permettent pas de conclure sur l’état du trafic.
+
 ## Travailler à deux
 
 Depuis `main`, récupérez les changements avec `git pull --ff-only`. Créez une branche par tâche, par exemple `git switch -c backend/premiere-route` ou `git switch -c frontend/structure`. Ouvrez ensuite une pull request pour faire relire votre travail.

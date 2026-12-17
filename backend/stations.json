@@ -1,102 +1,202 @@
 [
   {
     "id": "71517",
-    "nom": "La Défense"
+    "nom": "La Défense",
+    "quais": [
+      "stop_point:IDFM:22101",
+      "stop_point:IDFM:463193"
+    ]
   },
   {
     "id": "71485",
-    "nom": "Esplanade de la Défense"
+    "nom": "Esplanade de la Défense",
+    "quais": [
+      "stop_point:IDFM:22102",
+      "stop_point:IDFM:463170"
+    ]
   },
   {
     "id": "71442",
-    "nom": "Pont de Neuilly"
+    "nom": "Pont de Neuilly",
+    "quais": [
+      "stop_point:IDFM:22099",
+      "stop_point:IDFM:463044"
+    ]
   },
   {
     "id": "425779",
-    "nom": "Les Sablons"
+    "nom": "Les Sablons",
+    "quais": [
+      "stop_point:IDFM:22100",
+      "stop_point:IDFM:463217"
+    ]
   },
   {
     "id": "71379",
-    "nom": "Porte Maillot"
+    "nom": "Porte Maillot",
+    "quais": [
+      "stop_point:IDFM:22078",
+      "stop_point:IDFM:463257"
+    ]
   },
   {
     "id": "71348",
-    "nom": "Argentine"
+    "nom": "Argentine",
+    "quais": [
+      "stop_point:IDFM:22088",
+      "stop_point:IDFM:463121"
+    ]
   },
   {
     "id": "71347",
-    "nom": "Charles de Gaulle - Étoile"
+    "nom": "Charles de Gaulle - Étoile",
+    "quais": [
+      "stop_point:IDFM:22086",
+      "stop_point:IDFM:463013"
+    ]
   },
   {
     "id": "71328",
-    "nom": "George V"
+    "nom": "George V",
+    "quais": [
+      "stop_point:IDFM:22084",
+      "stop_point:IDFM:463185"
+    ]
   },
   {
     "id": "71318",
-    "nom": "Franklin D. Roosevelt"
+    "nom": "Franklin D. Roosevelt",
+    "quais": [
+      "stop_point:IDFM:22082",
+      "stop_point:IDFM:463181"
+    ]
   },
   {
     "id": "71305",
-    "nom": "Champs-Élysées - Clemenceau"
+    "nom": "Champs-Élysées - Clemenceau",
+    "quais": [
+      "stop_point:IDFM:22090",
+      "stop_point:IDFM:463010"
+    ]
   },
   {
     "id": "71298",
-    "nom": "Concorde"
+    "nom": "Concorde",
+    "quais": [
+      "stop_point:IDFM:22085",
+      "stop_point:IDFM:463150"
+    ]
   },
   {
     "id": "71284",
-    "nom": "Tuileries"
+    "nom": "Tuileries",
+    "quais": [
+      "stop_point:IDFM:22075",
+      "stop_point:IDFM:463041"
+    ]
   },
   {
     "id": "71297",
-    "nom": "Palais Royal - Musée du Louvre"
+    "nom": "Palais Royal - Musée du Louvre",
+    "quais": [
+      "stop_point:IDFM:22079",
+      "stop_point:IDFM:463227"
+    ]
   },
   {
     "id": "73630",
-    "nom": "Louvre - Rivoli"
+    "nom": "Louvre - Rivoli",
+    "quais": [
+      "stop_point:IDFM:22081",
+      "stop_point:IDFM:463218"
+    ]
   },
   {
     "id": "71264",
-    "nom": "Châtelet"
+    "nom": "Châtelet",
+    "quais": [
+      "stop_point:IDFM:22087",
+      "stop_point:IDFM:463160"
+    ]
   },
   {
     "id": "415852",
-    "nom": "Hôtel de Ville"
+    "nom": "Hôtel de Ville",
+    "quais": [
+      "stop_point:IDFM:22091",
+      "stop_point:IDFM:463080"
+    ]
   },
   {
     "id": "71222",
-    "nom": "Saint-Paul (Le Marais)"
+    "nom": "Saint-Paul (Le Marais)",
+    "quais": [
+      "stop_point:IDFM:22074",
+      "stop_point:IDFM:463307"
+    ]
   },
   {
     "id": "463564",
-    "nom": "Bastille"
+    "nom": "Bastille",
+    "quais": [
+      "stop_point:IDFM:22089",
+      "stop_point:IDFM:463019"
+    ]
   },
   {
     "id": "73626",
-    "nom": "Gare de Lyon"
+    "nom": "Gare de Lyon",
+    "quais": [
+      "stop_point:IDFM:22083",
+      "stop_point:IDFM:463197"
+    ]
   },
   {
     "id": "71654",
-    "nom": "Reuilly - Diderot"
+    "nom": "Reuilly - Diderot",
+    "quais": [
+      "stop_point:IDFM:22076",
+      "stop_point:IDFM:463294"
+    ]
   },
   {
     "id": "71673",
-    "nom": "Nation"
+    "nom": "Nation",
+    "quais": [
+      "stop_point:IDFM:22080",
+      "stop_point:IDFM:462943"
+    ]
   },
   {
     "id": "71663",
-    "nom": "Porte de Vincennes"
+    "nom": "Porte de Vincennes",
+    "quais": [
+      "stop_point:IDFM:22077",
+      "stop_point:IDFM:463012"
+    ]
   },
   {
     "id": "71647",
-    "nom": "Saint-Mandé"
+    "nom": "Saint-Mandé",
+    "quais": [
+      "stop_point:IDFM:22103",
+      "stop_point:IDFM:463040"
+    ]
   },
   {
     "id": "71650",
-    "nom": "Bérault"
+    "nom": "Bérault",
+    "quais": [
+      "stop_point:IDFM:22105",
+      "stop_point:IDFM:463130"
+    ]
   },
   {
     "id": "71634",
-    "nom": "Château de Vincennes"
+    "nom": "Château de Vincennes",
+    "quais": [
+      "stop_point:IDFM:22104",
+      "stop_point:IDFM:463149"
+    ]
   }
 ]

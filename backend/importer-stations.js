@@ -18,9 +18,14 @@ async function importerStations() {
     const arrets = parcours.stop_points;
     if (Number(arrets[0].coord.lon) > Number(arrets.at(-1).coord.lon)) arrets.reverse();
 
+    // Une fermeture peut être signalée sur un seul quai, sans mentionner la ligne.
+    const tousLesArrets = routes.flatMap(route => route.stop_points);
     const stations = arrets.map(arret => ({
         id: arret.stop_area.id.split(":").at(-1),
-        nom: arret.name
+        nom: arret.name,
+        quais: [...new Set(tousLesArrets
+            .filter(point => point.stop_area.id === arret.stop_area.id)
+            .map(point => point.id))].sort()
     }));
     if (new Set(stations.map(station => station.id)).size !== 25) {
         throw new Error("Identifiants de station en double.");
