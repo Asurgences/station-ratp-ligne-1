@@ -20,6 +20,13 @@ if (clePrim) {
 const application = express();
 const port = process.env.PORT || 3000;
 
+// Les données sont publiques. Aucun cookie ni identifiant client n'est nécessaire.
+application.disable("x-powered-by");
+application.use("/api", (requete, reponse, suite) => {
+    reponse.set("Access-Control-Allow-Origin", "*");
+    suite();
+});
+
 application.get("/", (requete, reponse) => {
     reponse.send("Le serveur fonctionne !");
 });
@@ -95,7 +102,7 @@ application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) =>
         }
 
         const visites = suivi.MonitoredStopVisit ?? [];
-        const passages = preparerPassages(visites);
+        const passages = preparerPassages(visites, Date.now(), station.id);
 
         // Sur la ligne 1, Aller mène à La Défense et Retour à Château de Vincennes.
         const quaiA = passages.filter((passage) => passage.sens === "Aller");
@@ -118,6 +125,15 @@ application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) =>
     }
 });
 
-application.listen(port, "127.0.0.1", () => {
-    console.log(`Serveur lancé sur http://localhost:${port}`);
+application.use((requete, reponse) => {
+    reponse.status(404).json({ erreur: "Route inconnue." });
 });
+
+// En local, Node démarre le serveur. En production, Vercel s'en charge.
+if (require.main === module) {
+    application.listen(port, "127.0.0.1", () => {
+        console.log(`Serveur lancé sur http://localhost:${port}`);
+    });
+}
+
+module.exports = application;

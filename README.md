@@ -22,7 +22,7 @@ Un paramètre absent, vide ou répété donne une erreur 400. Une station inconn
 
 Le fichier `backend/stations.json` provient de l’API Navitia de PRIM (parcours de la ligne C01371). Pour actualiser cette liste, lancez `node importer-stations.js` dans `backend/`, puis redémarrez le serveur.
 
-La réponse contient la date de réponse de PRIM, le nombre de passages et le tableau `passages`. Chaque élément indique la `destination` du métro (ou `null` si inconnue), son `heureArriveePrevue` à Châtelet au format ISO 8601 et son `tempsAttente` en minutes entières. Affichez « Moins de 1 min » pour 0. Le serveur recalcule les durées à chaque requête.
+La réponse contient la date de réponse de PRIM, le nombre de passages et le tableau `passages`. Chaque élément indique la `destination` du métro (ou `null` si inconnue), les heures prévues d’arrivée et de départ au format ISO 8601 si disponibles, et le `tempsAttente` en minutes entières. À La Défense et Château de Vincennes, `heurePassage` correspond au départ prévu. Dans les 23 stations intermédiaires, elle correspond à l’arrivée prévue. Le serveur recalcule les durées à chaque requête. Zéro signifie « Moins de 1 min ».
 
 Pour alimenter les deux écrans de la station sélectionnée, utilisez directement les tableaux de la même réponse.
 
@@ -31,9 +31,9 @@ Pour alimenter les deux écrans de la station sélectionnée, utilisez directeme
 | `quaiA` | `Aller` | La Défense |
 | `quaiB` | `Retour` | Château de Vincennes |
 
-Le serveur écarte les arrivées passées, les horaires absents ou invalides et les passages annulés. Les passages sans sens connu restent uniquement dans `passages`. `nombrePassages` compte chaque passage retenu une seule fois.
+Le serveur écarte les passages passés, les horaires absents ou invalides, les passages annulés et les rames sans embarquement. Les passages sans sens connu restent uniquement dans `passages`. `nombrePassages` compte chaque passage retenu une seule fois.
 
-Les trois tableaux sont triés par heure d’arrivée croissante. Par exemple, `quaiA[0]?.tempsAttente` donne l’attente du prochain métro vers La Défense. Si le quai est vide, cette expression vaut `undefined`. Lancez `node --test` dans `backend/` pour vérifier les calculs hors ligne.
+Les trois tableaux sont triés par heure de passage croissante. Par exemple, `quaiA[0]?.tempsAttente` donne l’attente du prochain métro vers La Défense. Si le quai est vide, cette expression vaut `undefined`. Lancez `node --test` dans `backend/` pour vérifier les calculs hors ligne.
 
 Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
 
@@ -63,6 +63,14 @@ Utilisez `textContent` pour les messages. La date de consultation est en UTC. Le
 Les fiches reflètent les données importées le 17 décembre 2026. Elles ne garantissent pas qu’un service est ouvert ni qu’une ligne circule actuellement. Les correspondances à pied vers un autre pôle ne sont pas incluses. La lecture des fiches ne consomme aucune requête PRIM.
 
 Pour actualiser les fiches, lancez `node importer-fiches.js` dans `backend/` avec la clé PRIM configurée, puis `node --test` et redémarrez le serveur. L’import fait une requête Navitia par station et utilise les données ouvertes d’Île-de-France Mobilités sur les [gares](https://data.iledefrance-mobilites.fr/explore/dataset/emplacement-des-gares-idf/), [relations d’accès](https://data.iledefrance-mobilites.fr/explore/dataset/relations-acces/), [accès](https://data.iledefrance-mobilites.fr/explore/dataset/acces/), [points de vente](https://data.iledefrance-mobilites.fr/explore/dataset/points-de-vente/) et [sanitaires RATP](https://data.iledefrance-mobilites.fr/explore/dataset/sanitaires-reseau-ratp/).
+
+## Vérifier et déployer l’API seule
+
+Depuis `backend/`, lancez `npm test` pour les tests hors ligne. Avec le serveur lancé, `node verifier-api.js` vérifie les 25 fiches, les erreurs, le trafic et les passages à trois stations. Cette vérification consomme quatre appels PRIM. Les tableaux peuvent être vides hors service.
+
+Sur Vercel, sélectionnez uniquement `backend/` comme répertoire racine. Le fichier `index.js` exporte le serveur Express. Définissez `CLE_PRIM` comme variable sensible de production dans le projet, puis déployez. Ne copiez jamais le fichier `.env` dans le dépôt. Après publication, exécutez `node verifier-api.js https://votre-domaine` avec le domaine réel. Vérifiez aussi les départs pendant le service.
+
+Les routes GET de l’API sont publiques, sans cookies. Les navigateurs peuvent lire leurs réponses depuis une autre origine. Les appels aux passages et au trafic utilisent le quota du compte PRIM configuré sur le serveur.
 
 ## Travailler à deux
 

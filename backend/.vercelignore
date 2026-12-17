@@ -1,0 +1,6 @@
+.env*
+*.test.js
+importer-*.js
+verifier-api.js
+*.log
+node_modules
