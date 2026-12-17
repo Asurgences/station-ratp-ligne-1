@@ -49,6 +49,21 @@ Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM 
 
 Utilisez `textContent` pour les messages. La date de consultation est en UTC. Les alertes futures, terminées ou étiquetées « Ascenseur » sont exclues. Une alerte de station sans précision de ligne est retenue si PRIM la rattache au rapport de la ligne 1 et à une de ses stations. Les erreurs 502, 503 et 504 ne permettent pas de conclure sur l’état du trafic.
 
+## Écran 4 · Fiche station
+
+[GET /api/station?station=bastille](http://localhost:3000/api/station?station=bastille) accepte les mêmes noms, adresses et identifiants que les passages. La réponse contient quatre champs.
+
+| Champ | Utilisation |
+| --- | --- |
+| `station` | Identifiant, nom et adresse de la station choisie |
+| `correspondances` | Numéros de ligne regroupés par mode, hors métro 1. Un mode absent n’a pas de ligne répertoriée sur ce pôle. |
+| `sorties` | Tableau des sorties du pôle avec `numero` (parfois `null`) et `nom` |
+| `services` | Jusqu’à cinq points de vente et sanitaires publics, avec `type`, `nom` et `distance` approximative en mètres à vol d’oiseau dans un rayon de 500 m |
+
+Les fiches reflètent les données importées le 17 décembre 2026. Elles ne garantissent pas qu’un service est ouvert ni qu’une ligne circule actuellement. Les correspondances à pied vers un autre pôle ne sont pas incluses. La lecture des fiches ne consomme aucune requête PRIM.
+
+Pour actualiser les fiches, lancez `node importer-fiches.js` dans `backend/` avec la clé PRIM configurée, puis `node --test` et redémarrez le serveur. L’import fait une requête Navitia par station et utilise les données ouvertes d’Île-de-France Mobilités sur les [gares](https://data.iledefrance-mobilites.fr/explore/dataset/emplacement-des-gares-idf/), [relations d’accès](https://data.iledefrance-mobilites.fr/explore/dataset/relations-acces/), [accès](https://data.iledefrance-mobilites.fr/explore/dataset/acces/), [points de vente](https://data.iledefrance-mobilites.fr/explore/dataset/points-de-vente/) et [sanitaires RATP](https://data.iledefrance-mobilites.fr/explore/dataset/sanitaires-reseau-ratp/).
+
 ## Travailler à deux
 
 Depuis `main`, récupérez les changements avec `git pull --ff-only`. Créez une branche par tâche, par exemple `git switch -c backend/premiere-route` ou `git switch -c frontend/structure`. Ouvrez ensuite une pull request pour faire relire votre travail.

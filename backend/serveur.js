@@ -4,6 +4,7 @@ const chemin = require("node:path");
 const preparerPassages = require("./passages");
 const { stations, trouverStation } = require("./stations");
 const { obtenirTrafic } = require("./trafic");
+const fiches = require("./fiches.json");
 
 // Le fichier .env se trouve à la racine du dépôt.
 dotenv.config({ path: chemin.join(__dirname, "..", ".env"), quiet: true });
@@ -41,18 +42,32 @@ application.get("/api/trafic", async (requete, reponse) => {
     }
 });
 
-application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) => {
+// Les fiches et les passages utilisent les mêmes règles de sélection de station.
+application.get(["/api/station", "/api/passages", "/api/test-prim"], (requete, reponse, suite) => {
     reponse.set("Cache-Control", "no-store");
     // L'ancienne adresse de test continue de fonctionner pour Châtelet.
     const choix = requete.path === "/api/test-prim" ? "chatelet" : requete.query.station;
     if (typeof choix !== "string" || !choix.trim()) {
-        return reponse.status(400).json({ erreur: "Indique une seule station, par exemple /api/passages?station=bastille." });
+        return reponse.status(400).json({ erreur: "Indique une seule station, par exemple ?station=bastille." });
     }
     const station = trouverStation(choix);
     if (!station) {
         return reponse.status(404).json({ erreur: "Station inconnue sur la ligne 1. Consulte /api/stations." });
     }
 
+    reponse.locals.station = station;
+    suite();
+});
+
+application.get("/api/station", (requete, reponse) => {
+    const station = reponse.locals.station;
+    const fiche = fiches[station.id];
+    if (!fiche) return reponse.status(503).json({ erreur: "Fiche station indisponible." });
+    reponse.json({ station, ...fiche });
+});
+
+application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) => {
+    const station = reponse.locals.station;
     if (!clePrim) {
         return reponse.status(503).json({ erreur: "Clé PRIM non configurée." });
     }
