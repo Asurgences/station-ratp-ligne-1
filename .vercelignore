@@ -1,0 +1,10 @@
+.env*
+**/.env*
+**/.vercel
+**/node_modules
+.git*
+*.md
+**/*.log
+backend/*.test.js
+backend/importer-*.js
+backend/verifier-api.js

@@ -1,11 +1,10 @@
 const parametres = new URLSearchParams(location.search);
 const station = parametres.get("station");
 const adresse = encodeURIComponent(station || "");
-const api = "https://station-ratp-ligne-1-api.vercel.app";
 const element = id => document.getElementById(id);
 
 async function lire(chemin) {
-    const reponse = await fetch(api + "/api/" + chemin, {signal: AbortSignal.timeout(18000)});
+    const reponse = await fetch("/api/" + chemin, {signal: AbortSignal.timeout(18000)});
     if (!reponse.ok) throw new Error("HTTP " + reponse.status);
     return reponse.json();
 }
