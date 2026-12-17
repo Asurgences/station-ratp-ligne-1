@@ -1,0 +1,110 @@
+/* Structure générale */
+
+.ecran-station {
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+/* Deux colonnes principales */
+
+.contenu-station {
+    display: grid;
+    grid-template-columns: 3fr 4fr;
+}
+
+/* Deux blocs dans la colonne gauche */
+
+.colonne-gauche {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+}
+
+/* Correspondances */
+
+.correspondances {
+    background-color: var(--blanc);
+    color: var(--bleu);
+    padding: 30px 40px;
+}
+
+/* Services */
+
+.services {
+    background-color: var(--vert-services);
+    color: var(--blanc);
+    padding: 30px 40px;
+}
+
+/* Sorties */
+
+.sorties {
+    background-color: var(--bleu-sorties);
+    color: var(--blanc);
+    padding: 30px 40px;
+}
+
+/* Titres des trois blocs */
+
+.contenu-station h2 {
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+/* Correspondances par mode de transport */
+
+.groupe-correspondances {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Logos des lignes */
+
+.logo-correspondance {
+    width: 50px;
+    height: auto;
+}
+
+/* Services */
+
+.service {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.distance {
+    flex-shrink: 0;
+}
+
+/* Sorties */
+
+.sortie {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.numero-sortie {
+    min-width: 40px;
+    padding: 5px;
+    text-align: center;
+    border: 2px solid var(--blanc);
+    border-radius: 5px;
+    flex-shrink: 0;
+}

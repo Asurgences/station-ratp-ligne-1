@@ -1,0 +1,101 @@
+/* Page d'accueil */
+
+.accueil {
+    background-color: var(--gris-footer);
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+/* Conteneur principal */
+
+.menu-accueil {
+    background-color: var(--blanc);
+    width: 100%;
+    max-width: 800px;
+    padding: 40px;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Logo */
+
+.logo-accueil {
+    height: 65px;
+    align-self: center;
+}
+
+/* Titre */
+
+.accueil h1 {
+    font-size: 42px;
+    text-align: center;
+    color: var(--bleu);
+}
+
+/* Texte du sélecteur */
+
+.accueil label {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Menu déroulant */
+
+.accueil select {
+    width: 100%;
+    padding: 15px;
+    font-size: 22px;
+    color: var(--bleu);
+    background-color: var(--blanc);
+    border: 2px solid var(--bleu);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Grille des quatre boutons */
+
+.ecrans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Apparence des boutons */
+
+.ecrans button {
+    background-color: var(--bleu);
+    color: var(--blanc);
+    border: none;
+    border-radius: 8px;
+
+    padding: 30px 20px;
+
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Survol des boutons */
+
+.ecrans button:hover {
+    background-color: var(--jaune-ligne);
+    color: var(--noir);
+}
+
+/* Mention de la page d'accueil */
+
+.mention-accueil {
+    margin-top: 25px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--noir);
+}

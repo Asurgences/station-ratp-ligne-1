@@ -1,0 +1,70 @@
+/* Importation des polices */
+
+@font-face {
+    font-family: "Parisine";
+    src: url("../assets/fonts/Parisine Regular.otf") format("opentype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Parisine";
+    src: url("../assets/fonts/Parisine Bold.otf") format("opentype");
+    font-weight: 700;
+}
+
+/* Couleurs communes */
+
+:root {
+    --bleu: #15489E;
+    --jaune-ligne: #FFCD00;
+    --noir: #121316;
+    --jaune-horaires: #FFBF38;
+    --bleu-sorties: #142F91;
+    --vert-services: #006757;
+    --blanc: #FFFFFF;
+    --gris-bordure: #D9D9D6;
+    --gris-footer: #F2F3F5;
+}
+
+/* Réinitialisation des styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Parisine", Arial, sans-serif;
+    background-color: var(--blanc);
+    color: var(--bleu);
+}
+
+button,
+select {
+    font-family: inherit;
+}
+
+/* Navigation entre les écrans */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.navigation a {
+    background-color: var(--bleu);
+    color: var(--blanc);
+    padding: 8px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.navigation a:hover {
+    background-color: var(--jaune-ligne);
+    color: var(--noir);
+}

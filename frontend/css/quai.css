@@ -1,0 +1,175 @@
+/* Structure générale de l'écran */
+
+.ecran-quai {
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+}
+
+/* Couleurs des cinq blocs */
+
+/* En-tête du quai */
+
+.entete {
+    background-color: var(--blanc);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 2px solid var(--gris-bordure);
+}
+
+/* Station actuelle et prochain arrêt */
+
+.informations-station {
+    background-color: var(--blanc);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+}
+
+/* Zone des prochains métros */
+
+.horaires {
+    background-color: var(--noir);
+    color: var(--blanc);
+
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+
+    padding: 30px;
+}
+
+/* Bloc information trafic */
+
+.trafic {
+    background-color: var(--blanc);
+    color: var(--noir);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 40px;
+}
+
+.mention {
+    background-color: var(--gris-footer);
+}
+
+/* Logo et direction du métro */
+
+.identite-ligne {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-metro {
+    height: 70px;
+}
+
+#direction {
+    font-size: 64px;
+    font-weight: 700;
+}
+
+/* Horloge de l'écran */
+
+#heure {
+    background-color: var(--noir);
+    color: var(--jaune-horaires);
+    font-size: 48px;
+    font-weight: 700;
+    padding: 10px 20px;
+}
+
+/* Nom de la station actuelle */
+
+#nom-station {
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--noir);
+}
+
+/* Informations sur le prochain arrêt */
+
+.prochain-arret {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 36px;
+    padding: 10px 20px;
+}
+
+#prochain-arret {
+    font-weight: 700;
+}
+
+.temps {
+    color: var(--jaune-horaires);
+    font-weight: 700;
+}
+
+/* Positionnement du contenu des deux colonnes */
+
+.premier-metro,
+.second-metro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.premier-metro{
+    border-right: 2px solid var(--blanc);
+}
+/* Titres des prochains métros */
+
+.premier-metro h2 {
+    font-size: 56px;
+}
+
+.second-metro h2 {
+    font-size: 42px;
+}
+
+#premier-passage {
+    font-size: 240px;
+    font-weight: 700;
+}
+
+.premier-metro small {
+    font-size: 80px;
+}
+
+#second-passage {
+    font-size: 150px;
+    font-weight: 300;
+}
+
+.second-metro small {
+    font-size: 50px;
+}
+
+.icone-trafic {
+    width: 140px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Texte de l'information trafic */
+
+#titre-trafic {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+#message-trafic {
+    font-size: 28px;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+

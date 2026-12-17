@@ -91,3 +91,14 @@ Les routes GET de l’API sont publiques, sans cookies. Les navigateurs peuvent 
 Depuis `main`, récupérez les changements avec `git pull --ff-only`. Créez une branche par tâche, par exemple `git switch -c backend/premiere-route` ou `git switch -c frontend/structure`. Ouvrez ensuite une pull request pour faire relire votre travail.
 
 La clé PRIM reste côté serveur dans le fichier local `.env` à la racine du dépôt.
+
+## Interface frontend
+
+Le dossier `frontend/` contient la page d’accueil et les vues des quais, du plan de la ligne et de la fiche station. Depuis l’accueil, choisissez une station pour accéder à ses informations :
+
+- **Quai A** affiche les prochains passages vers La Défense.
+- **Quai B** affiche les prochains passages vers Château de Vincennes.
+- **Ligne** affiche la station sélectionnée parmi ses voisines et l’état du trafic de la ligne 1.
+- **Station** affiche les correspondances, les sorties et les services répertoriés.
+
+Pour tester l’interface, servez le dossier `frontend/` avec un serveur web statique (par exemple l’extension Live Server de VS Code), puis ouvrez `index.html` dans le navigateur. L’interface utilise l’API publique `https://station-ratp-ligne-1-api.vercel.app` ; le serveur backend local n’est donc pas nécessaire pour cet aperçu. Les horaires sont actualisés toutes les 50 secondes et l’information trafic toutes les deux minutes.
