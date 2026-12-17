@@ -2,6 +2,7 @@ const express = require("express");
 const dotenv = require("dotenv");
 const chemin = require("node:path");
 const preparerPassages = require("./passages");
+const { stations, trouverStation } = require("./stations");
 
 // Le fichier .env se trouve à la racine du dépôt.
 dotenv.config({ path: chemin.join(__dirname, "..", ".env"), quiet: true });
@@ -21,15 +22,28 @@ application.get("/", (requete, reponse) => {
     reponse.send("Le serveur fonctionne !");
 });
 
-application.get("/api/test-prim", async (requete, reponse) => {
+application.get("/api/stations", (requete, reponse) => {
+    reponse.json(stations);
+});
+
+application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) => {
     reponse.set("Cache-Control", "no-store");
+    // L'ancienne adresse de test continue de fonctionner pour Châtelet.
+    const choix = requete.path === "/api/test-prim" ? "chatelet" : requete.query.station;
+    if (typeof choix !== "string" || !choix.trim()) {
+        return reponse.status(400).json({ erreur: "Indique une seule station, par exemple /api/passages?station=bastille." });
+    }
+    const station = trouverStation(choix);
+    if (!station) {
+        return reponse.status(404).json({ erreur: "Station inconnue sur la ligne 1. Consulte /api/stations." });
+    }
+
     if (!clePrim) {
         return reponse.status(503).json({ erreur: "Clé PRIM non configurée." });
     }
 
-    // Pour ce premier test, on interroge uniquement Châtelet sur la ligne 1.
     const url = new URL("https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring");
-    url.searchParams.set("MonitoringRef", "STIF:StopArea:SP:71264:");
+    url.searchParams.set("MonitoringRef", `STIF:StopArea:SP:${station.id}:`);
     url.searchParams.set("LineRef", "STIF:Line::C01371:");
 
     try {
@@ -50,7 +64,6 @@ application.get("/api/test-prim", async (requete, reponse) => {
             return reponse.status(502).json({ erreur: "PRIM n’a pas confirmé le suivi de la station." });
         }
 
-        // Chaque visite PRIM correspond à un passage à Châtelet.
         const visites = suivi.MonitoredStopVisit ?? [];
         const passages = preparerPassages(visites);
 
@@ -59,7 +72,8 @@ application.get("/api/test-prim", async (requete, reponse) => {
         const quaiB = passages.filter((passage) => passage.sens === "Retour");
 
         reponse.json({
-            message: "PRIM a répondu pour Châtelet, ligne 1.",
+            message: `PRIM a répondu pour ${station.nom}, ligne 1.`,
+            station,
             dateReponse: suivi.ResponseTimestamp,
             nombrePassages: passages.length,
             passages,
