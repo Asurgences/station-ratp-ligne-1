@@ -49,10 +49,23 @@ application.get("/api/test-prim", async (requete, reponse) => {
             return reponse.status(502).json({ erreur: "PRIM n’a pas confirmé le suivi de la station." });
         }
 
+        // Chaque visite PRIM correspond à un passage à Châtelet.
+        const visites = suivi.MonitoredStopVisit ?? [];
+        const passages = visites.map((visite) => {
+            const trajet = visite.MonitoredVehicleJourney;
+            const arret = trajet.MonitoredCall;
+
+            return {
+                destination: trajet.DestinationName?.[0]?.value ?? null,
+                heureArriveePrevue: arret?.ExpectedArrivalTime ?? null
+            };
+        });
+
         reponse.json({
             message: "PRIM a répondu pour Châtelet, ligne 1.",
             dateReponse: suivi.ResponseTimestamp,
-            nombrePassages: suivi.MonitoredStopVisit?.length ?? 0
+            nombrePassages: passages.length,
+            passages
         });
     } catch (erreur) {
         if (erreur.name === "TimeoutError") {

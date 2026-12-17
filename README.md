@@ -15,7 +15,11 @@ Ouvrez [localhost:3000](http://localhost:3000/) pour lire « Le serveur fonction
 
 Avec Node.js 22 ou 24, renseignez `CLE_PRIM` dans le fichier local `.env` à la racine du dépôt, puis redémarrez le serveur. Ouvrez [GET /api/test-prim](http://localhost:3000/api/test-prim). Chaque ouverture interroge le service PRIM de prochains passages pour Châtelet sur la ligne 1 et consomme une requête du quota.
 
-La réponse contient la date de réponse de PRIM et le nombre de passages bruts, toutes directions confondues. Un résultat de zéro reste possible. Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
+La réponse contient la date de réponse de PRIM, le nombre de passages et le tableau `passages`. Chaque élément indique la `destination` du métro et son `heureArriveePrevue` à Châtelet au format ISO 8601. Si PRIM omet une de ces valeurs, elle vaut `null`.
+
+Les passages conservent l’ordre de PRIM, toutes directions confondues. Le premier élément n’est donc pas forcément le prochain métro. Sans passage annoncé, le tableau est vide et `nombrePassages` vaut 0.
+
+Le serveur renvoie 503 si la clé manque, 502 si la requête échoue ou si PRIM signale une erreur, et 504 après dix secondes sans réponse.
 
 ## Travailler à deux
 
