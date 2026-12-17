@@ -1,0 +1,14 @@
+name: Vérifier l’API publique
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tester les 25 fiches, les passages et le trafic depuis GitHub
+        run: node backend/verifier-api.js https://station-ratp-ligne-1-api.vercel.app

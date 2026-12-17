@@ -2,6 +2,18 @@
 
 Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités.
 
+## API publique pour Adama
+
+Adresse de base : `https://station-ratp-ligne-1-api.vercel.app`
+
+| Écran | Lien de test | Données |
+| --- | --- | --- |
+| Quais A et B | [Passages à Bastille](https://station-ratp-ligne-1-api.vercel.app/api/passages?station=bastille) | Une seule réponse contient `quaiA` et `quaiB`. |
+| Ligne | [Stations](https://station-ratp-ligne-1-api.vercel.app/api/stations) et [trafic](https://station-ratp-ligne-1-api.vercel.app/api/trafic) | Liste ordonnée et alertes de la ligne 1 |
+| Station | [Fiche de Bastille](https://station-ratp-ligne-1-api.vercel.app/api/station?station=bastille) | Correspondances, sorties et services |
+
+Utilisez le champ `adresse` de la liste des stations à la place de `bastille`. Les appels publics ne demandent aucune clé. Les quotas quotidiens observés sont de 1 000 requêtes pour les passages et 1 000 pour Navitia. Un tableau vide signifie qu’aucun passage n’est annoncé. Une erreur HTTP signifie que les données ne sont pas disponibles.
+
 - Anatole développe le serveur et les appels à PRIM dans `backend/`.
 - Adama développe les quatre écrans dans `frontend/`.
 
@@ -68,7 +80,9 @@ Pour actualiser les fiches, lancez `node importer-fiches.js` dans `backend/` ave
 
 Depuis `backend/`, lancez `npm test` pour les tests hors ligne. Avec le serveur lancé, `node verifier-api.js` vérifie les 25 fiches, les erreurs, le trafic et les passages à trois stations. Cette vérification consomme quatre appels PRIM. Les tableaux peuvent être vides hors service.
 
-Sur Vercel, sélectionnez uniquement `backend/` comme répertoire racine. Le fichier `index.js` exporte le serveur Express. Définissez `CLE_PRIM` comme variable sensible de production dans le projet, puis déployez. Ne copiez jamais le fichier `.env` dans le dépôt. Après publication, exécutez `node verifier-api.js https://votre-domaine` avec le domaine réel. Vérifiez aussi les départs pendant le service.
+Vercel héberge uniquement `backend/`. Le fichier `index.js` exporte le serveur Express. La variable sensible `CLE_PRIM` est configurée en production. Le déploiement est manuel. Depuis `backend/` lié au projet Vercel, exécutez `npx vercel deploy --prod` après les modifications du serveur. Un push GitHub seul ne met pas à jour la production.
+
+Après publication, lancez `node verifier-api.js https://station-ratp-ligne-1-api.vercel.app` ou le test manuel « Vérifier l’API publique » dans GitHub Actions. Vérifiez aussi les départs pendant le service.
 
 Les routes GET de l’API sont publiques, sans cookies. Les navigateurs peuvent lire leurs réponses depuis une autre origine. Les appels aux passages et au trafic utilisent le quota du compte PRIM configuré sur le serveur.
 
