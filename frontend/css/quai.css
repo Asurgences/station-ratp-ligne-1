@@ -1,175 +1,84 @@
-/* Structure générale de l'écran */
-
-.ecran-quai {
-    width: 100%;
-    min-height: 100vh;
-
+/* Les proportions reprennent le cadre 1440 × 1024, hors navigation. */
+main {
+    --unite: min(1vw, 1.4dvh);
+    --icone: calc(6.53 * var(--unite));
     display: grid;
-    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-rows: 14.16fr 12.21fr 53.22fr 20.41fr auto;
+    grid-template-columns: 100%;
+    height: 100dvh;
+    min-height: 480px;
 }
-
-/* Couleurs des cinq blocs */
-
-/* En-tête du quai */
-
-.entete {
-    background-color: var(--blanc);
+main > * { min-height: 0; }
+.entete, .identite-ligne, .trafic, .informations-station, .directions, .indices {
     display: flex;
+    align-items: center;
+    gap: 1.1vw;
+}
+.entete, .trafic, .informations-station, .directions {
+    padding: 0 5vw;
     justify-content: space-between;
-    align-items: center;
-    padding: 20px 40px;
-    border-bottom: 2px solid var(--gris-bordure);
 }
-
-/* Station actuelle et prochain arrêt */
-
-.informations-station {
-    background-color: var(--blanc);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 40px;
+.indice, .info { width: var(--icone); height: var(--icone); flex: none; }
+.info {
+    display: inline-grid;
+    place-items: center;
+    border: calc(.44 * var(--unite)) solid;
+    border-radius: 50%;
+    font-size: calc(4.5 * var(--unite));
+    font-weight: bold;
+    line-height: 1;
 }
-
-/* Zone des prochains métros */
-
-.horaires {
-    background-color: var(--noir);
-    color: var(--blanc);
-
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-
-    padding: 30px;
+.entete h1, .trafic, .trafic h2 { font-size: calc(5 * var(--unite)); line-height: 1.08; }
+.entete h1 { text-wrap: balance; }
+time { font-weight: bold; font-size: calc(4.45 * var(--unite)); }
+.informations-station, .directions {
+    background: var(--jaune-ligne);
+    color: black;
+    font-size: calc(3.33 * var(--unite));
+    font-weight: bold;
 }
-
-/* Bloc information trafic */
-
-.trafic {
-    background-color: var(--blanc);
-    color: var(--noir);
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 25px 40px;
+.prochain-arret { text-align: right; font-weight: normal; }
+.prochain-arret span { margin-right: .65vw; }
+.horaires, #etat-passages, .plan-ligne {
+    background: var(--noir);
+    color: white;
+    font-size: calc(3.9 * var(--unite));
 }
-
-.mention {
-    background-color: var(--gris-footer);
-}
-
-/* Logo et direction du métro */
-
-.identite-ligne {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.logo-metro {
-    height: 70px;
-}
-
-#direction {
-    font-size: 64px;
-    font-weight: 700;
-}
-
-/* Horloge de l'écran */
-
-#heure {
-    background-color: var(--noir);
-    color: var(--jaune-horaires);
-    font-size: 48px;
-    font-weight: 700;
-    padding: 10px 20px;
-}
-
-/* Nom de la station actuelle */
-
-#nom-station {
-    font-size: 40px;
-    font-weight: 400;
-    color: var(--noir);
-}
-
-/* Informations sur le prochain arrêt */
-
-.prochain-arret {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    font-size: 36px;
-    padding: 10px 20px;
-}
-
-#prochain-arret {
-    font-weight: 700;
-}
-
+.horaires, #etat-passages { display: flex; align-items: center; justify-content: center; text-align: center; }
+[hidden] { display: none !important; }
+.horaires > div { width: 50%; }
+.horaires::before { content: ""; height: 64%; width: .34vw; background: white; position: absolute; border-radius: 1vw; }
+.horaires { position: relative; }
+.horaires:has(.long) .temps { font-size: calc(15 * var(--unite)); }
+.horaires h2 { font-size: 1em; }
+sup { font-size: .58em; }
 .temps {
-    color: var(--jaune-horaires);
-    font-weight: 700;
-}
-
-/* Positionnement du contenu des deux colonnes */
-
-.premier-metro,
-.second-metro {
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: baseline;
+    gap: 1.7vw;
+    font-size: calc(20.14 * var(--unite));
+    line-height: 1;
+    color: var(--jaune-horaires);
+    font-weight: bold;
 }
-
-.premier-metro{
-    border-right: 2px solid var(--blanc);
+.temps.long { font-size: calc(15 * var(--unite)); }
+.temps small { font-size: calc(7.64 * var(--unite)); }
+.trafic { justify-content: flex-start; }
+.trafic > div { max-height: 100%; overflow: auto; overflow-wrap: anywhere; }
+.trafic .detail { font-size: max(18px, calc(2.2 * var(--unite))); }
+@media (max-aspect-ratio: 1/1) {
+    main { --unite: 1vw; --icone: 8vw; grid-template-rows: auto auto 1fr auto auto; min-height: 550px; }
+    .entete, .trafic, .informations-station, .directions { padding: 5vw 3vw; gap: 2vw; }
+    .entete h1, .trafic, .trafic h2 { font-size: 5.3vw; }
+    time { font-size: 5vw; }
+    .informations-station, .directions { font-size: 4.3vw; }
+    .prochain-arret span { display: block; }
+    .horaires { flex-direction: column; }
+    .horaires::before { width: 70%; height: 2px; }
+    .horaires > div { width: 100%; height: 50%; display: grid; align-content: center; }
+    .horaires h2, #etat-passages { font-size: 6vw; }
+    .temps, .horaires:has(.long) .temps { font-size: min(27vw, 16dvh); }
+    .temps small { font-size: 11vw; }
+    .trafic > div { max-height: 19dvh; }
 }
-/* Titres des prochains métros */
-
-.premier-metro h2 {
-    font-size: 56px;
-}
-
-.second-metro h2 {
-    font-size: 42px;
-}
-
-#premier-passage {
-    font-size: 240px;
-    font-weight: 700;
-}
-
-.premier-metro small {
-    font-size: 80px;
-}
-
-#second-passage {
-    font-size: 150px;
-    font-weight: 300;
-}
-
-.second-metro small {
-    font-size: 50px;
-}
-
-.icone-trafic {
-    width: 140px;
-    height: auto;
-    flex-shrink: 0;
-}
-
-/* Texte de l'information trafic */
-
-#titre-trafic {
-    font-size: 36px;
-    font-weight: 700;
-}
-
-#message-trafic {
-    font-size: 28px;
-    font-weight: 400;
-    margin-top: 5px;
-}
-
-

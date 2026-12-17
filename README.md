@@ -2,7 +2,13 @@
 
 Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités.
 
-## API publique pour Adama
+## Site en ligne
+
+[Ouvrir le site](https://station-ratp-ligne-1.vercel.app/) · [Tester les 100 écrans et comparer les données](VERIFICATION.md)
+
+Les projets Vercel [site](https://vercel.com/anatole12/station-ratp-ligne-1) et [API](https://vercel.com/anatole12/station-ratp-ligne-1-api) sont déployés séparément. La publication est manuelle. Pour republier le site avec la CLI Vercel connectée au bon compte, se placer dans `frontend/`, exécuter `vercel link --project station-ratp-ligne-1 --scope anatole12` puis `vercel --prod --scope anatole12`. Ne jamais publier la racine du dépôt. La variable de production `CLE_PRIM` doit rester dans le projet API uniquement.
+
+## API publique
 
 Adresse de base : `https://station-ratp-ligne-1-api.vercel.app`
 
@@ -101,4 +107,6 @@ Le dossier `frontend/` contient la page d’accueil et les vues des quais, du pl
 - **Ligne** affiche la station sélectionnée parmi ses voisines et l’état du trafic de la ligne 1.
 - **Station** affiche les correspondances, les sorties et les services répertoriés.
 
-Pour tester l’interface, servez le dossier `frontend/` avec un serveur web statique (par exemple l’extension Live Server de VS Code), puis ouvrez `index.html` dans le navigateur. L’interface utilise l’API publique `https://station-ratp-ligne-1-api.vercel.app` ; le serveur backend local n’est donc pas nécessaire pour cet aperçu. Les horaires sont actualisés toutes les 50 secondes et l’information trafic toutes les deux minutes.
+Pour visualiser le site localement depuis la racine du dépôt avec Python installé, lancer `python -m http.server 8080 --bind 127.0.0.1 --directory frontend` puis ouvrir [l’accueil local](http://127.0.0.1:8080/). Le site utilise l’API publique, même en local. Pour tester séparément le serveur local, suivre les instructions plus haut.
+
+L’attente est recalculée chaque seconde à partir des horaires reçus. Garder l’horloge de l’appareil à l’heure. Les écrans visibles interrogent les passages toutes les 100 secondes et le trafic toutes les deux minutes. Le retour sur l’onglet relance la lecture. Plusieurs écrans ouverts simultanément peuvent épuiser le quota partagé.

@@ -17,10 +17,10 @@
 :root {
     --bleu: #15489E;
     --jaune-ligne: #FFCD00;
-    --noir: #121316;
+    --noir: #1d1d1b;
     --jaune-horaires: #FFBF38;
-    --bleu-sorties: #142F91;
-    --vert-services: #006757;
+    --bleu-sorties: #15489E;
+    --vert-services: #008b5b;
     --blanc: #FFFFFF;
     --gris-bordure: #D9D9D6;
     --gris-footer: #F2F3F5;
@@ -45,26 +45,12 @@ select {
     font-family: inherit;
 }
 
-/* Navigation entre les écrans */
-
-.navigation {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-top: 10px;
-}
-
-.navigation a {
-    background-color: var(--bleu);
-    color: var(--blanc);
-    padding: 8px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-size: 16px;
-}
-
-.navigation a:hover {
-    background-color: var(--jaune-ligne);
-    color: var(--noir);
+.mention, .navigation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
+.mention { background: var(--gris-footer); color: var(--noir); font-size: 14px; gap: 1px 3vw; padding: 4px; text-align: center; }
+.navigation a { padding: 6px 1vw; color: var(--bleu); font-weight: bold; font-size: 16px; text-decoration: none; }
+.navigation a:hover, .navigation a[aria-current] { background: var(--jaune-ligne); color: var(--noir); }
+@media (max-width: 680px) {
+    .mention { font-size: 12px; }
+    .navigation { width: 100%; justify-content: space-evenly; }
+    .navigation a { font-size: 14px; padding: 10px 1vw; }
 }
