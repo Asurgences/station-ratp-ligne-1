@@ -4,7 +4,7 @@
 
 ## Contrôle en cinq minutes
 
-1. Dans une fenêtre privée, ouvrir l’accueil et sélectionner Bastille. Sur le quai A, le prochain arrêt est Saint-Paul. Sur le quai B, c’est Gare de Lyon. Les deux attentes dépendent de l’heure de passage. Moins d’une minute s’affiche « <1 ». Une rame déjà passée disparaît.
+1. Dans une fenêtre privée, ouvrir l’accueil et sélectionner Bastille. Sur le quai A, le prochain arrêt est Saint-Paul. Sur le quai B, c’est Gare de Lyon. Moins d’une minute s’affiche « 0 ». La liste des rames change uniquement à réception des passages. Dans Réseau, vérifier que les requêtes de passages démarrent à 10 secondes d’intervalle sur l’onglet visible. Comparer les champs `dateReponse` (PRIM) et `dateCalcul` (serveur) si les prévisions semblent figées.
 2. Choisir Ligne. Bastille est surlignée entre Saint-Paul et Gare de Lyon. Sur Station, vérifier les métros 5 et 8 et les neuf sorties. Ouvrir « Toutes les lignes et services » pour les bus de nuit et les détails. Revenir à l’accueil et vérifier que Bastille reste sélectionnée.
 3. Vérifier La Défense en A et Château de Vincennes en B. Ces deux écrans indiquent le terminus. Une absence de départ annoncé et une panne de données ont des messages distincts.
 4. Comparer à Figma à 1440 × 1024, zoom 100 %. La page d’accueil, la navigation et la mention HETIC complètent les quatre écrans principaux. Les noms et horaires viennent des données de transport. À Bastille, la sortie 3 est libellée « Entrée / Sortie » dans les données. Essayer aussi une largeur de 390 pixels.

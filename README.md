@@ -109,4 +109,6 @@ Le dossier `frontend/` contient la page d’accueil et les vues des quais, du pl
 
 Avec le serveur local démarré, ouvrir [l’accueil](http://localhost:3000/). Les écrans appellent automatiquement les routes de ce même serveur.
 
-L’attente est recalculée chaque seconde à partir des horaires reçus. Garder l’horloge de l’appareil à l’heure. Les écrans visibles interrogent les passages toutes les 100 secondes et le trafic toutes les deux minutes. Le retour sur l’onglet relance la lecture. Plusieurs écrans ouverts simultanément peuvent épuiser le quota partagé.
+Le quai recalcule les minutes chaque seconde à partir de l’heure de calcul du serveur (`dateCalcul`). Une rame reste à 0 min jusqu’à la prochaine réponse si son heure prévue est dépassée. Ce zéro ne confirme pas sa présence en station.
+
+Sur un onglet visible, les requêtes de passages démarrent toutes les 10 secondes et celles de trafic toutes les deux minutes. Si une requête dépasse son intervalle, la suivante attend sa fin. Le retour sur l’onglet relance la lecture. PRIM peut renvoyer plusieurs fois la même prévision (`dateReponse`). Un quai ouvert en continu consomme environ 360 appels de passages par heure sur le quota partagé.

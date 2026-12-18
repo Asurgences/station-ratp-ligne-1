@@ -48,6 +48,7 @@ test("L’API fonctionne seule sur les 25 stations", async (t) => {
     ]) {
         const resultat = await appeler(adresse + "/api/passages?station=" + station);
         const donnees = await resultat.json();
+        assert.equal(Date.parse(donnees.dateCalcul), maintenant);
         assert.equal(donnees[quai].length, 1);
         assert.equal(donnees[quai][0].tempsAttente, 3);
         assert.deepEqual(donnees[oppose], []);

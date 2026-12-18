@@ -33,17 +33,25 @@ function afficherIndices(conteneur, correspondances) {
 }
 
 function actualiser(action, delai) {
-    async function lancer() {
-        if (!document.hidden) await action();
-        minuterie = setTimeout(lancer, delai);
-    }
     let minuterie;
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && minuterie) {
-            clearTimeout(minuterie);
-            minuterie = null;
-            lancer();
+    let enCours = false;
+    async function lancer() {
+        if (document.hidden || enCours) return;
+        enCours = true;
+        const debut = performance.now();
+        try {
+            await action();
+        } finally {
+            enCours = false;
+            // Mesurer entre deux départs de requête, sans requêtes concurrentes.
+            if (!document.hidden) {
+                minuterie = setTimeout(lancer, Math.max(0, delai - (performance.now() - debut)));
+            }
         }
+    }
+    document.addEventListener("visibilitychange", () => {
+        clearTimeout(minuterie);
+        lancer();
     });
     lancer();
 }

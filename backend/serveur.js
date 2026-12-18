@@ -101,7 +101,8 @@ application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) =>
         }
 
         const visites = suivi.MonitoredStopVisit ?? [];
-        const passages = preparerPassages(visites, Date.now(), station.id);
+        const dateCalcul = Date.now();
+        const passages = preparerPassages(visites, dateCalcul, station.id);
 
         // Sur la ligne 1, Aller mène à La Défense et Retour à Château de Vincennes.
         const quaiA = passages.filter((passage) => passage.sens === "Aller");
@@ -111,6 +112,7 @@ application.get(["/api/passages", "/api/test-prim"], async (requete, reponse) =>
             message: `PRIM a répondu pour ${station.nom}, ligne 1.`,
             station,
             dateReponse: suivi.ResponseTimestamp,
+            dateCalcul: new Date(dateCalcul).toISOString(),
             nombrePassages: passages.length,
             passages,
             quaiA,

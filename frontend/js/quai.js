@@ -2,6 +2,7 @@ const direction = parametres.get("direction");
 const panneau = element("etat-passages");
 const horaires = document.querySelector(".horaires");
 let passages = [];
+let origineHorloge;
 
 function indiquer(texte) {
     panneau.textContent = texte;
@@ -10,21 +11,23 @@ function indiquer(texte) {
 }
 
 function afficherAttentes() {
-    const maintenant = Date.now();
-    const prochains = passages.filter(p => Date.parse(p.heurePassage) >= maintenant);
-    indiquer(prochains.length ? "" : "Aucun passage annoncé");
+    // Seule une nouvelle réponse change l’ordre des rames.
+    const maintenant = origineHorloge + performance.now();
+    indiquer(passages.length ? "" : "Aucun passage annoncé");
     [element("premier-passage"), element("second-passage")].forEach((champ, i) => {
-        const minutes = Math.floor((Date.parse(prochains[i]?.heurePassage) - maintenant) / 60000);
-        const valeur = prochains[i] ? (minutes || "0") : "—";
+        const minutes = Math.floor((Date.parse(passages[i]?.heurePassage) - maintenant) / 60000);
+        const valeur = passages[i] ? Math.max(0, minutes) : "—";
         champ.textContent = valeur;
         champ.parentElement.classList.toggle("long", String(valeur).length > 1);
-        champ.nextElementSibling.hidden = !prochains[i];
+        champ.nextElementSibling.hidden = !passages[i];
     });
 }
 
 async function chargerPassages() {
     try {
         const donnees = await lire("passages?station=" + adresse);
+        const calcul = Date.parse(donnees.dateCalcul);
+        origineHorloge = (Number.isFinite(calcul) ? calcul : Date.now()) - performance.now();
         passages = donnees["quai" + direction];
         afficherAttentes();
     } catch {
