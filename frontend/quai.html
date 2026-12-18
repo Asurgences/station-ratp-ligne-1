@@ -1,112 +1,69 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="icon" href="assets/figma/Metro-1.svg">
     <title>Métro 1 - Quai</title>
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/quai.css">
 </head>
-
 <body>
-
     <main class="ecran-quai">
-
         <!-- Bloc 1 : En-tête -->
-
         <header class="entete">
-
             <div class="identite-ligne">
-
-                <img
-                    src="assets/Composants/02-Reperes/Metro-1.svg"
-                    alt="Métro ligne 1"
-                    class="logo-metro"
-                >
-
+                <img class="indice" src="assets/figma/Metro-M.svg" alt="Métro">
+                <img class="indice" src="assets/figma/Metro-1.svg" alt="Ligne 1">
                 <h1 id="direction">Chargement...</h1>
-
             </div>
-
             <time id="heure">--:--</time>
-
         </header>
-
         <!-- Bloc 2 : Station actuelle -->
-
         <section class="informations-station">
-
             <p id="nom-station">Chargement...</p>
-
             <div class="prochain-arret">
                 <span>Prochain arrêt</span>
                 <strong id="prochain-arret">--</strong>
             </div>
-
         </section>
-
         <!-- Bloc 3 : Prochains métros -->
-
         <section class="horaires">
-
             <div class="premier-metro">
-
                 <h2>1<sup>er</sup> métro</h2>
-
                 <div class="temps">
                     <span id="premier-passage">--</span>
                     <small>min</small>
                 </div>
-
             </div>
-
             <div class="second-metro">
-
                 <h2>2<sup>e</sup> métro</h2>
-
                 <div class="temps">
                     <span id="second-passage">--</span>
                     <small>min</small>
                 </div>
-
             </div>
-
         </section>
-
+        <p id="etat-passages" role="status" hidden></p>
         <!-- Bloc 4 : Information trafic -->
-
-        <section class="trafic">
-
-           <img
-                src="assets/Composants/05-Trafic/Signal-0.svg"
-                alt="Information ligne 1"
-                class="icone-trafic"
-            >
-
+        <section class="trafic" aria-live="polite">
+           <img class="indice" src="assets/figma/Metro-1.svg" alt="Ligne 1">
+            <span class="info" aria-hidden="true">!</span>
             <div>
                 <h2 id="titre-trafic">
                     Information trafic
                 </h2>
-
                 <p id="message-trafic">
                     Chargement...
                 </p>
             </div>
-            
-
         </section>
         <footer class="mention">
             Projet étudiant HETIC, non affilié à la RATP
             ni à Île-de-France Mobilités
         </footer>
-        
-
     </main>
-
-    <script src="js/quai.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="js/quai.js"></script>
 </body>
 </html>

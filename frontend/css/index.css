@@ -91,11 +91,12 @@
     color: var(--noir);
 }
 
-/* Mention de la page d'accueil */
-
-.mention-accueil {
-    margin-top: 25px;
-    font-size: 14px;
-    text-align: center;
-    color: var(--noir);
+.accueil .mention { margin-top: 16px; }
+@media (max-width: 680px) {
+    .accueil { padding: 14px; }
+    .menu-accueil { padding: 20px 14px; gap: 16px; }
+    .accueil h1 { font-size: 30px; }
+    .accueil select, .accueil label { font-size: 18px; }
+    .ecrans { grid-template-columns: 1fr; gap: 12px; }
+    .ecrans button { padding: 16px 4px; font-size: 18px; }
 }

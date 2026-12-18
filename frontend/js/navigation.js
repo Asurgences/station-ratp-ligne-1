@@ -1,35 +1,93 @@
-// Récupération de la station actuelle
+const parametres = new URLSearchParams(location.search);
+const station = parametres.get("station");
+const adresse = encodeURIComponent(station || "");
+const element = id => document.getElementById(id);
 
-const stationNavigation = new URLSearchParams(
-    window.location.search
-).get("station");
+async function lire(chemin) {
+    const reponse = await fetch("/api/" + chemin, {signal: AbortSignal.timeout(18000)});
+    if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+    return reponse.json();
+}
 
-const adresseStation = encodeURIComponent(stationNavigation || "");
+function creer(balise, classe, texte = "") {
+    const objet = document.createElement(balise);
+    objet.className = classe;
+    objet.textContent = texte;
+    return objet;
+}
 
-// Création du menu de navigation
+function afficherIndices(conteneur, correspondances) {
+    const indicesFigma = ["Metro-M", "Metro-5", "Metro-8", "Metro-11", "Metro-14", "RER", "RER-A", "RER-D"];
+    for (const mode of ["Métro", "RER"]) {
+        if (!correspondances[mode]?.length) continue;
+        const prefixe = mode === "Métro" ? "Metro" : "RER";
+        const symbole = mode === "Métro" ? "Metro-M" : "RER";
+        for (const nom of [symbole, ...correspondances[mode].map(n => prefixe + "-" + n)]) {
+            const image = creer("img", "indice");
+            const dossier = indicesFigma.includes(nom) ? "figma" : "Composants/10-Indices";
+            image.src = "assets/" + dossier + "/" + nom + ".svg";
+            image.alt = nom === symbole ? mode : nom.split("-")[1];
+            conteneur.append(image);
+        }
+    }
+}
 
-const navigation = document.createElement("nav");
+function actualiser(action, delai) {
+    async function lancer() {
+        if (!document.hidden) await action();
+        minuterie = setTimeout(lancer, delai);
+    }
+    let minuterie;
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && minuterie) {
+            clearTimeout(minuterie);
+            minuterie = null;
+            lancer();
+        }
+    });
+    lancer();
+}
 
-navigation.classList.add("navigation");
+async function afficherTrafic() {
+    const titre = element("titre-trafic");
+    const message = element("message-trafic");
+    try {
+        const trafic = await lire("trafic");
+        if (trafic.etat === "aucune_perturbation_signalee") {
+            titre.textContent = "Trafic normal";
+            message.textContent = "Sur toute la ligne 1";
+        } else if (trafic.etat === "perturbe") {
+            titre.textContent = "Trafic perturbé";
+            message.textContent = trafic.perturbations.map(p => p.message || p.titre).join(" • ");
+        } else throw new Error();
+    } catch {
+        titre.textContent = "Information trafic";
+        message.textContent = "Information indisponible";
+    }
+    message.classList.toggle("detail", message.textContent.length > 28);
+}
 
-navigation.innerHTML = `
-    <a href="index.html">Accueil</a>
+if (element("heure")) {
+    const horloge = new Intl.DateTimeFormat("fr-FR", {
+        hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris"
+    });
+    const afficherHeure = () => element("heure").textContent = horloge.format(new Date());
+    afficherHeure();
+    setInterval(afficherHeure, 1000);
 
-    <a href="quai.html?station=${adresseStation}&direction=A">
-        Quai A
-    </a>
-
-    <a href="quai.html?station=${adresseStation}&direction=B">
-        Quai B
-    </a>
-
-    <a href="ligne.html?station=${adresseStation}">
-        Ligne
-    </a>
-
-    <a href="station.html?station=${adresseStation}">
-        Station
-    </a>
-`;
-
-document.querySelector(".mention").appendChild(navigation);
+    const navigation = creer("nav", "navigation");
+    const suffixe = "?station=" + adresse;
+    const liens = {
+        Accueil: "./" + suffixe, "Quai A": "quai.html" + suffixe + "&direction=A",
+        "Quai B": "quai.html" + suffixe + "&direction=B",
+        Ligne: "ligne.html" + suffixe, Station: "station.html" + suffixe
+    };
+    for (const [nom, chemin] of Object.entries(liens)) {
+        const lien = creer("a", "", nom);
+        lien.href = chemin;
+        if (lien.href === location.href) lien.setAttribute("aria-current", "page");
+        navigation.append(lien);
+    }
+    document.querySelector(".mention").prepend(navigation);
+}
+if (element("titre-trafic")) actualiser(afficherTrafic, 120000);

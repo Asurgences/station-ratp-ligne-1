@@ -1,95 +1,57 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="icon" href="assets/figma/Metro-1.svg">
     <title>Métro 1 - Station</title>
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/quai.css">
     <link rel="stylesheet" href="css/station.css">
 </head>
-
 <body>
-
     <main class="ecran-station">
-
         <!-- En-tête -->
-
         <header class="entete">
-
             <div class="identite-ligne">
-
-                <img
-                    src="assets/Composants/02-Reperes/Metro-1.svg"
-                    alt="Métro ligne 1"
-                    class="logo-metro"
-                >
-
+                <img class="indice" src="assets/figma/Metro-M.svg" alt="Métro">
+                <img class="indice" src="assets/figma/Metro-1.svg" alt="Ligne 1">
                 <h1 id="direction">Chargement...</h1>
-
             </div>
-
             <time id="heure">--:--</time>
-
         </header>
-
         <!-- Informations de la station -->
-
         <div class="contenu-station">
-
             <div class="colonne-gauche">
-
                 <!-- Correspondances -->
-
                 <section class="correspondances">
-
-                    <h2>Correspondances</h2>
-
+                    <h2>Correspondance</h2>
                     <div id="liste-correspondances">
                         Chargement...
                     </div>
-
                 </section>
-
                 <!-- Services -->
-
                 <section class="services">
-
-                    <h2>Services</h2>
-
+                    <h2><span class="info" aria-hidden="true">!</span> Services</h2>
                     <div id="liste-services">
                         Chargement...
                     </div>
-
                 </section>
-
             </div>
-
             <!-- Sorties -->
-
             <section class="sorties">
-
                 <h2>Sortie</h2>
-
                 <div id="liste-sorties">
                     Chargement...
                 </div>
-
             </section>
-
         </div>
-
         <footer class="mention">
             Projet étudiant HETIC, non affilié à la RATP
             ni à Île-de-France Mobilités
         </footer>
-
     </main>
-
-    <script src="js/station.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="js/station.js"></script>
 </body>
 </html>

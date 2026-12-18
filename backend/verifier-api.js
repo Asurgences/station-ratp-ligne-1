@@ -5,7 +5,7 @@ const base = new URL(process.argv[2] || "http://127.0.0.1:3000");
 async function lire(chemin, code = 200) {
     const reponse = await fetch(new URL(chemin, base), { signal: AbortSignal.timeout(20000) });
     assert.equal(reponse.status, code, chemin + " HTTP " + reponse.status);
-    return reponse.json();
+    if (code === 200) return reponse.json();
 }
 
 async function verifier() {

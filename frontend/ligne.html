@@ -1,86 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="icon" href="assets/figma/Metro-1.svg">
     <title>Métro 1 - Ligne</title>
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/quai.css">
     <link rel="stylesheet" href="css/ligne.css">
 </head>
-
 <body>
-
     <main class="ecran-ligne">
-
         <!-- En-tête -->
-
         <header class="entete">
-
             <div class="identite-ligne">
-
-                <img
-                    src="assets/Composants/02-Reperes/Metro-1.svg"
-                    alt="Métro ligne 1"
-                    class="logo-metro"
-                >
-
+                <img class="indice" src="assets/figma/Metro-M.svg" alt="Métro">
+                <img class="indice" src="assets/figma/Metro-1.svg" alt="Ligne 1">
                 <h1 id="direction">Chargement...</h1>
-
             </div>
-
             <time id="heure">--:--</time>
-
         </header>
-
         <!-- Directions -->
-
         <section class="directions">
-
-            <span>↑ La Défense</span>
-
-            <span>Château de Vincennes ↓</span>
-
+            <span><img src="assets/figma/haut.svg" alt="↑"><strong id="depart"></strong></span>
+            <span>Château de Vincennes<img src="assets/figma/bas.svg" alt="↓"></span>
         </section>
-
         <!-- Plan dynamique -->
-
         <section class="plan-ligne">
-
             <div id="liste-stations"></div>
-
         </section>
-
         <!-- Information trafic -->
-
-        <section class="trafic">
-
-            <img
-                src="assets/Composants/05-Trafic/Signal-0.svg"
-                alt="Information ligne 1"
-                class="icone-trafic"
-            >
-
+        <section class="trafic" aria-live="polite">
+            <img class="indice" src="assets/figma/Metro-1.svg" alt="Ligne 1">
+            <span class="info" aria-hidden="true">!</span>
             <div>
-
                 <h2 id="titre-trafic">Information trafic</h2>
-
                 <p id="message-trafic">Chargement...</p>
-
             </div>
-
         </section>
-
-        <!-- Footer -->
-
-        
-
+        <footer class="mention">Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</footer>
     </main>
-
-    <script src="js/ligne.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="js/ligne.js"></script>
 </body>
 </html>

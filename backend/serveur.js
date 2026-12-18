@@ -27,9 +27,8 @@ application.use("/api", (requete, reponse, suite) => {
     suite();
 });
 
-application.get("/", (requete, reponse) => {
-    reponse.send("Le serveur fonctionne !");
-});
+// En local, le même serveur distribue les écrans et les données.
+application.use(express.static(chemin.join(__dirname, "..", "frontend")));
 
 application.get("/api/stations", (requete, reponse) => {
     reponse.json(stations);

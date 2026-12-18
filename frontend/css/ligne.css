@@ -1,85 +1,38 @@
-/* Structure de l'écran ligne */
-
-.ecran-ligne {
-    width: 100%;
-    min-height: 100vh;
-
-    display: grid;
-    grid-template-rows: auto auto 1fr auto auto;
+.directions span { display: flex; gap: 2.5vw; align-items: center; }
+.directions span:last-child { text-align: right; }
+.directions img { width: calc(5.2 * var(--unite)); transform: rotate(-90deg); }
+.directions span:last-child img { transform: rotate(90deg); }
+#liste-stations { height: 100%; position: relative; padding: 0 5vw; }
+#liste-stations::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    background: var(--jaune-ligne);
+    left: 7.4vw;
+    width: 1.7vw;
 }
-
-/* Directions de la ligne */
-
-.directions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 20px 40px;
-    font-size: 40px;
-    font-weight: 700;
-
-    border-bottom: 2px solid var(--gris-bordure);
-}
-
-
-/* Zone du plan */
-
-.plan-ligne {
-    display: flex;
-    padding: 0 40px;
-}
-
-#liste-stations {
-    width: 100%;
-
-    display: grid;
-    grid-template-rows: repeat(5, 1fr);
-
-    border-left: 20px solid var(--jaune-ligne);
-    margin-left: 35px;
-}
-
-/* Une station du plan */
-
-.station-ligne {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-
-    font-size: 44px;
-    font-weight: 700;
-}
-
-/* Point représentant la station */
-
+.station-ligne { height: 20%; display: flex; align-items: center; gap: 1.5vw; }
 .point-station {
-    width: 40px;
-    height: 40px;
-
-    background-color: var(--blanc);
-    border: 5px solid var(--noir);
+    flex: none;
+    z-index: 1;
+    width: 3.55vw;
+    aspect-ratio: 1;
+    margin: 0 1.48vw;
+    background: var(--jaune-ligne);
     border-radius: 50%;
-
-    margin-left: -30px;
-    flex-shrink: 0;
 }
-
-/* Station sélectionnée */
-
-.station-active .nom-station {
-    background-color: var(--bleu);
-    color: var(--blanc);
-    padding: 5px 15px;
-}
-
-/* Mention Vous êtes ici */
-
-.position {
-    color: var(--noir);
-    font-size: 28px;
-}
-
-.ecran-ligne .trafic {
-    border-top: 2px solid var(--gris-bordure);
+.liaison .point-station, .station-active .point-station { background: white; border: .4vw solid black; }
+.station-active .point-station { box-shadow: 0 0 0 .32vw white, 0 0 0 .72vw var(--bleu); }
+.nom-station { font-size: calc(5 * var(--unite)); line-height: 1; text-wrap: balance; }
+.station-active .nom-station { background: var(--jaune-ligne); color: var(--noir); padding: .5vw .7vw; margin-left: -.7vw; }
+.position { font-size: calc(3.33 * var(--unite)); flex: none; }
+.indices img[alt="Métro"] { background: white; border-radius: 50%; }
+.indices { margin-left: auto; font-size: .5em; }
+.dense .nom-station { font-size: calc(3.1 * var(--unite)); }
+.dense .indices { --icone: calc(4.3 * var(--unite)); }
+@media (max-aspect-ratio: 1/1) {
+    .station-ligne { position: relative; }
+    .station-ligne .nom-station { font-size: 5vw; max-width: 46vw; }
+    .station-ligne .indices { --icone: 5.6vw; gap: .55vw; }
+    .position { position: absolute; left: 8vw; top: calc(50% + 6vw); }
 }

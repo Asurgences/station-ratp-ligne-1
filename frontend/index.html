@@ -2,60 +2,41 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="assets/figma/Metro-1.svg">
     <title>Station RATP - Ligne 1</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body class="accueil">
     <main class="menu-accueil">
-        
-        <img
-            src="assets/Composants/02-Reperes/Metro-1.svg"
-            alt="Métro ligne 1"
-            class="logo-accueil"
-        >
-
+        <img class="logo-accueil" src="assets/Composants/02-Reperes/Metro-1.svg" alt="Métro ligne 1">
         <h1>Métro - Ligne 1</h1>
-        
         <label for="station">Choisir une station :</label>
-
-        <select id="station">
+        <select id="station" required>
             <option value="">Sélectionner une station</option>
         </select>
-        
+        <div role="status" hidden></div>
         <div class="ecrans">
-
             <button id="quaiA">
                 Quai A - La Défense
             </button>
-
             <button id="quaiB">
                 Quai B - Château de Vincennes
             </button>
-
             <button id="ligne">
                 Plan de la ligne
             </button>
-
             <button id="ficheStation">
                 Informations station
             </button>
-
         </div>
-
     </main>
     <footer class="mention">
             Projet étudiant HETIC, non affilié à la RATP
             ni à Île-de-France Mobilités
         </footer>
-    
-    
-    
-    
-    
-    
-    
+    <script src="js/navigation.js"></script>
     <script src="js/commun.js"></script>
-
 </body>
 </html>

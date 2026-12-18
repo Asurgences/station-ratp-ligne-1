@@ -1,228 +1,59 @@
-// Adresse du serveur API
-
-const API = "https://station-ratp-ligne-1-api.vercel.app";
-
-// Récupération des paramètres de l'URL
-
-const parametres = new URLSearchParams(window.location.search);
-
-const station = parametres.get("station");
 const direction = parametres.get("direction");
+const panneau = element("etat-passages");
+const horaires = document.querySelector(".horaires");
+let passages = [];
 
-console.log(station);
-console.log(direction);
-
-// Affichage de la direction
-
-if (direction === "A") {
-    document.getElementById("direction").textContent = "La Défense";
-} else if (direction === "B") {
-    document.getElementById("direction").textContent = "Château de Vincennes";
-} else {
-    document.getElementById("direction").textContent = "Direction inconnue";
+function indiquer(texte) {
+    panneau.textContent = texte;
+    panneau.hidden = !texte;
+    horaires.hidden = Boolean(texte);
 }
 
-// Affichage de l'heure actuelle
-
-function afficherHeure() {
-
-    const maintenant = new Date();
-
-    const heure = maintenant.toLocaleTimeString("fr-FR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "Europe/Paris"
+function afficherAttentes() {
+    const maintenant = Date.now();
+    const prochains = passages.filter(p => Date.parse(p.heurePassage) >= maintenant);
+    indiquer(prochains.length ? "" : "Aucun passage annoncé");
+    [element("premier-passage"), element("second-passage")].forEach((champ, i) => {
+        const minutes = Math.floor((Date.parse(prochains[i]?.heurePassage) - maintenant) / 60000);
+        const valeur = prochains[i] ? (minutes || "<1") : "—";
+        champ.textContent = valeur;
+        champ.parentElement.classList.toggle("long", String(valeur).length > 1);
+        champ.nextElementSibling.hidden = !prochains[i];
     });
-
-    document.getElementById("heure").textContent = heure;
 }
 
-afficherHeure();
-
-setInterval(afficherHeure, 1000);
-
-// Affichage de la station et du prochain arrêt
-
-async function afficherStation() {
-
+async function chargerPassages() {
     try {
-
-        const reponse = await fetch(API + "/api/stations");
-
-        if (!reponse.ok) {
-            throw new Error("Erreur API");
-        }
-
-        const stations = await reponse.json();
-
-        for (let i = 0; i < stations.length; i++) {
-
-            if (stations[i].adresse === station) {
-
-                document.getElementById("nom-station").textContent =
-                    stations[i].nom;
-
-                let prochain;
-
-                if (direction === "A") {
-                    prochain = stations[i - 1];
-                } else if (direction === "B") {
-                    prochain = stations[i + 1];
-                }
-
-                if (prochain) {
-                    document.getElementById("prochain-arret").textContent =
-                        prochain.nom;
-                } else {
-                    document.getElementById("prochain-arret").textContent =
-                        "Terminus";
-                }
-
-                return;
-            }
-        }
-
-        document.getElementById("nom-station").textContent =
-            "Station inconnue";
-
-    } catch (erreur) {
-
-        console.log(erreur);
-
-        document.getElementById("nom-station").textContent =
-            "Station indisponible";
+        const donnees = await lire("passages?station=" + adresse);
+        passages = donnees["quai" + direction];
+        afficherAttentes();
+    } catch {
+        passages = [];
+        indiquer("Horaires indisponibles");
     }
 }
 
-afficherStation();
-
-// Récupération des prochains passages
-
-async function afficherPassages() {
-
+async function afficherQuai() {
+    const destinations = {A: "La Défense", B: "Château de Vincennes"};
+    element("direction").textContent = ["A","B"].includes(direction) ? destinations[direction] : "Direction inconnue";
+    indiquer("Chargement…");
     try {
-
-        const reponse = await fetch(
-            API + "/api/passages?station=" + encodeURIComponent(station)
-        );
-
-        if (!reponse.ok) {
-            throw new Error("Erreur API");
+        const stations = await lire("stations");
+        const index = stations.findIndex(s => s.adresse === station);
+        element("nom-station").textContent = stations[index]?.nom || "Station inconnue";
+        if (index < 0 || !["A","B"].includes(direction)) return indiquer("Vérifiez la station et la direction");
+        const suivant = stations[index + (direction === "A" ? -1 : 1)];
+        element("prochain-arret").textContent = suivant?.nom.replace(" (Le Marais)", "") || "Terminus";
+        if (!suivant) {
+            document.querySelector(".prochain-arret span").hidden = true;
+            return indiquer("Terminus • Aucun départ dans ce sens");
         }
-
-        const donnees = await reponse.json();
-
-        let passages;
-
-        if (direction === "A") {
-            passages = donnees.quaiA;
-        } else if (direction === "B") {
-            passages = donnees.quaiB;
-        } else {
-            passages = [];
-        }
-
-        // Premier métro
-
-       if (passages[0]) {
-
-        if (passages[0].tempsAttente === 0) {
-
-            document.getElementById("premier-passage").textContent = "<1";
-
-        } else {
-
-            document.getElementById("premier-passage").textContent =
-                passages[0].tempsAttente;
-        }
-
-        } else {
-
-            document.getElementById("premier-passage").textContent = "--";
-
-        }
-                // Second métro
-
-            if (passages[1]) {
-
-            if (passages[1].tempsAttente === 0) {
-
-                document.getElementById("second-passage").textContent = "<1";
-
-            } else {
-
-                document.getElementById("second-passage").textContent =
-                    passages[1].tempsAttente;
-            }
-
-        } else {
-
-            document.getElementById("second-passage").textContent = "--";
-
-        }
-
-    } catch (erreur) {
-
-        console.log(erreur);
-
-        document.getElementById("premier-passage").textContent = "--";
-        document.getElementById("second-passage").textContent = "--";
+        // Les minutes évoluent localement entre deux lectures du flux PRIM.
+        actualiser(chargerPassages, 100000);
+        setInterval(() => { if (passages.length) afficherAttentes(); }, 1000);
+    } catch {
+        element("nom-station").textContent = "Station indisponible";
+        indiquer("Horaires indisponibles");
     }
 }
-
-afficherPassages();
-
-setInterval(afficherPassages, 50000);
-
-// Récupération de l'information trafic
-
-async function afficherTrafic() {
-
-    const titre = document.getElementById("titre-trafic");
-    const message = document.getElementById("message-trafic");
-
-    try {
-
-        const reponse = await fetch(API + "/api/trafic");
-
-        if (!reponse.ok) {
-            throw new Error("Erreur API");
-        }
-
-        const trafic = await reponse.json();
-
-        if (trafic.etat === "aucune_perturbation_signalee") {
-
-            titre.textContent = "Information trafic";
-            message.textContent =
-                "Aucune perturbation signalée sur la ligne 1.";
-
-        } else if (trafic.etat === "perturbe") {
-
-            titre.textContent = "Trafic perturbé";
-
-            let texte = "";
-
-            for (let i = 0; i < trafic.perturbations.length; i++) {
-
-                texte += trafic.perturbations[i].message + " ";
-            }
-
-            message.textContent = texte || "Perturbation signalée.";
-
-        } else {
-
-            titre.textContent = "Information trafic";
-            message.textContent = "Information indisponible.";
-        }
-
-    } catch (erreur) {
-
-        titre.textContent = "Information trafic";
-        message.textContent = "Information indisponible.";
-    }
-}
-
-afficherTrafic();
-
-setInterval(afficherTrafic, 120000);
+afficherQuai();

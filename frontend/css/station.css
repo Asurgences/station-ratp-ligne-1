@@ -1,110 +1,53 @@
-/* Structure générale */
-
-.ecran-station {
-    width: 100%;
-    min-height: 100vh;
-
+.entete h1.long { font-size: calc(3.55 * var(--unite)); }
+.ecran-station { grid-template-rows: 14.16fr 85.84fr auto; }
+.contenu-station { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--noir); }
+.colonne-gauche { display: grid; grid-template-rows: 1fr 1fr; min-height: 0; min-width: 0; }
+.contenu-station section { min-width: 0; min-height: 0; overflow: auto; font-size: calc(2.5 * var(--unite)); }
+.contenu-station h2 { font-size: calc(4.44 * var(--unite)); display: flex; align-items: center; gap: 1vw; }
+.correspondances, .services { padding: 0 1.2vw 0 5vw; display: flex; flex-direction: column; }
+.correspondances { justify-content: space-evenly; }
+#liste-correspondances { display: grid; gap: min(2.6vw, 3dvh); }
+.indices { flex-wrap: wrap; }
+.indices:has(:nth-child(6)) { --icone: calc(5.3 * var(--unite)); }
+.bus, .numeros { display: flex; gap: 1.1vw; align-items: center; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45vw; flex: 1; }
+.numeros span {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    place-items: center;
+    font-size: calc(3.33 * var(--unite));
+    font-weight: bold;
+    border-radius: .65vw;
+    line-height: 1.12;
+    background: var(--bleu);
+    color: white;
+    overflow-wrap: anywhere;
 }
-
-/* Deux colonnes principales */
-
-.contenu-station {
-    display: grid;
-    grid-template-columns: 3fr 4fr;
-}
-
-/* Deux blocs dans la colonne gauche */
-
-.colonne-gauche {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-}
-
-/* Correspondances */
-
-.correspondances {
-    background-color: var(--blanc);
-    color: var(--bleu);
-    padding: 30px 40px;
-}
-
-/* Services */
-
-.services {
-    background-color: var(--vert-services);
-    color: var(--blanc);
-    padding: 30px 40px;
-}
-
-/* Sorties */
-
-.sorties {
-    background-color: var(--bleu-sorties);
-    color: var(--blanc);
-    padding: 30px 40px;
-}
-
-/* Titres des trois blocs */
-
-.contenu-station h2 {
-    font-size: 40px;
-    margin-bottom: 25px;
-}
-
-/* Correspondances par mode de transport */
-
-.groupe-correspondances {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-    font-size: 26px;
-    font-weight: 700;
-}
-
-/* Logos des lignes */
-
-.logo-correspondance {
-    width: 50px;
-    height: auto;
-}
-
-/* Services */
-
-.service {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-
-    font-size: 24px;
-    margin-bottom: 15px;
-}
-
-.distance {
-    flex-shrink: 0;
-}
-
-/* Sorties */
-
-.sortie {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.numero-sortie {
-    min-width: 40px;
-    padding: 5px;
-    text-align: center;
-    border: 2px solid var(--blanc);
-    border-radius: 5px;
-    flex-shrink: 0;
+.numeros .bus-29, .numeros .bus-69 { background: #85d2df; color: #221f21; }
+.numeros .bus-76, .numeros .bus-87 { background: #642d91; }
+.numeros .bus-86 { background: #ec1e2b; }
+.numeros .bus-91 { background: #deb03c; color: #221f21; }
+.details { align-self: flex-start; background: none; border: 0; color: inherit; text-decoration: underline; font-size: max(14px, 1.3vw); cursor: pointer; }
+.services { background: var(--vert-services); color: white; justify-content: center; gap: 3vw; }
+.service { display: flex; justify-content: space-between; gap: 1vw; font-size: calc(3.33 * var(--unite)); line-height: 1.4; }
+.distance { flex: none; }
+.sorties { background: var(--bleu); color: white; padding: 0 2vw; display: flex; flex-direction: column; }
+#liste-sorties { display: flex; flex-direction: column; justify-content: space-between; gap: .45em; flex: 1; padding: .3em 0 .8em; }
+#liste-sorties.dense { font-size: .79em; }
+.sortie { display: flex; align-items: center; gap: 1.8vw; line-height: 1.12; }
+.numero-sortie { background: white; color: var(--bleu); padding: 0 .1em; min-width: 1.15em; text-align: center; font-weight: bold; }
+.fiche { margin: auto; width: min(92vw, 680px); padding: 24px; color: var(--bleu); font-size: 20px; border: none; }
+.fiche::backdrop { background: #00132b99; }
+.fiche h3 { margin-top: 16px; }
+.fiche button { float: right; cursor: pointer; font-size: 18px; padding: 6px 12px; }
+@media (max-aspect-ratio: 1/1) {
+    .ecran-station { height: auto; min-height: 100dvh; grid-template-rows: auto 1fr auto; --unite: 1.9vw; --icone: 12vw; }
+    .ecran-station .entete { --icone: 8vw; --unite: 1.2vw; }
+    .contenu-station { display: block; }
+    .colonne-gauche { display: block; }
+    .contenu-station section { padding: 4vw 5vw; gap: 3vw; }
+    .bus, .indices { gap: 2vw; }
+    .numeros { gap: 1vw; }
+    .service { font-size: 5vw; }
+    #liste-sorties, #liste-sorties.dense { gap: 4vw; font-size: 4.8vw; }
+    .sortie { gap: 3vw; }
 }

@@ -2,15 +2,21 @@
 
 Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités.
 
-## API publique pour Adama
+## Site en ligne
 
-Adresse de base : `https://station-ratp-ligne-1-api.vercel.app`
+[Ouvrir le site](https://station-ratp-ligne-1.vercel.app/) · [Tester les 100 écrans et comparer les données](VERIFICATION.md)
+
+Le [projet Vercel](https://vercel.com/anatole12/station-ratp-ligne-1) sert les pages et les routes /api. Configurer CLE_PRIM uniquement côté serveur.
+
+## API publique
+
+Adresse de base : `https://station-ratp-ligne-1.vercel.app`
 
 | Écran | Lien de test | Données |
 | --- | --- | --- |
-| Quais A et B | [Passages à Bastille](https://station-ratp-ligne-1-api.vercel.app/api/passages?station=bastille) | Une seule réponse contient `quaiA` et `quaiB`. |
-| Ligne | [Stations](https://station-ratp-ligne-1-api.vercel.app/api/stations) et [trafic](https://station-ratp-ligne-1-api.vercel.app/api/trafic) | Liste ordonnée et alertes de la ligne 1 |
-| Station | [Fiche de Bastille](https://station-ratp-ligne-1-api.vercel.app/api/station?station=bastille) | Correspondances, sorties et services |
+| Quais A et B | [Passages à Bastille](https://station-ratp-ligne-1.vercel.app/api/passages?station=bastille) | Une seule réponse contient `quaiA` et `quaiB`. |
+| Ligne | [Stations](https://station-ratp-ligne-1.vercel.app/api/stations) et [trafic](https://station-ratp-ligne-1.vercel.app/api/trafic) | Liste ordonnée et alertes de la ligne 1 |
+| Station | [Fiche de Bastille](https://station-ratp-ligne-1.vercel.app/api/station?station=bastille) | Correspondances, sorties et services |
 
 Utilisez le champ `adresse` de la liste des stations à la place de `bastille`. Les appels publics ne demandent aucune clé. Les quotas quotidiens observés sont de 1 000 requêtes pour les passages et 1 000 pour Navitia. Un tableau vide signifie qu’aucun passage n’est annoncé. Une erreur HTTP signifie que les données ne sont pas disponibles.
 
@@ -19,9 +25,9 @@ Utilisez le champ `adresse` de la liste des stations à la place de `bastille`. 
 
 ## Lancer le serveur local
 
-Avec Node.js installé, ouvrez un terminal dans `backend/`. Lancez `npm ci` pour installer les dépendances, puis `npm start` pour démarrer le serveur.
+Avec Node.js installé, ouvrez un terminal à la racine du dépôt. Lancez `npm ci` pour installer les dépendances, puis `npm start` pour démarrer le serveur.
 
-Ouvrez [localhost:3000](http://localhost:3000/) pour lire « Le serveur fonctionne ! ». Si vous avez défini `PORT` dans `.env`, utilisez ce port. Cette première route fonctionne sans clé PRIM.
+Ouvrez [localhost:3000](http://localhost:3000/) pour ouvrir le site. Si vous avez défini `PORT` dans `.env`, utilisez ce port. Cette première route fonctionne sans clé PRIM.
 
 ## Choisir une station
 
@@ -80,9 +86,9 @@ Pour actualiser les fiches, lancez `node importer-fiches.js` dans `backend/` ave
 
 Depuis `backend/`, lancez `npm test` pour les tests hors ligne. Avec le serveur lancé, `node verifier-api.js` vérifie les 25 fiches, les erreurs, le trafic et les passages à trois stations. Cette vérification consomme quatre appels PRIM. Les tableaux peuvent être vides hors service.
 
-Vercel héberge uniquement `backend/`. Le fichier `index.js` exporte le serveur Express. La variable sensible `CLE_PRIM` est configurée en production. Le déploiement est manuel. Depuis `backend/` lié au projet Vercel, exécutez `npx vercel deploy --prod` après les modifications du serveur. Un push GitHub seul ne met pas à jour la production.
+Depuis la racine du dépôt, lier la CLI au projet avec `vercel link --project station-ratp-ligne-1 --scope anatole12`, puis lancer `vercel deploy --prod --scope anatole12`. Le déploiement est manuel. Seul frontend/ est servi comme dossier statique.
 
-Après publication, lancez `node verifier-api.js https://station-ratp-ligne-1-api.vercel.app` ou le test manuel « Vérifier l’API publique » dans GitHub Actions. Vérifiez aussi les départs pendant le service.
+Après publication, lancez `node backend/verifier-api.js https://station-ratp-ligne-1.vercel.app` ou le test manuel « Vérifier l’API publique » dans GitHub Actions. Vérifiez aussi les départs pendant le service.
 
 Les routes GET de l’API sont publiques, sans cookies. Les navigateurs peuvent lire leurs réponses depuis une autre origine. Les appels aux passages et au trafic utilisent le quota du compte PRIM configuré sur le serveur.
 
@@ -101,4 +107,6 @@ Le dossier `frontend/` contient la page d’accueil et les vues des quais, du pl
 - **Ligne** affiche la station sélectionnée parmi ses voisines et l’état du trafic de la ligne 1.
 - **Station** affiche les correspondances, les sorties et les services répertoriés.
 
-Pour tester l’interface, servez le dossier `frontend/` avec un serveur web statique (par exemple l’extension Live Server de VS Code), puis ouvrez `index.html` dans le navigateur. L’interface utilise l’API publique `https://station-ratp-ligne-1-api.vercel.app` ; le serveur backend local n’est donc pas nécessaire pour cet aperçu. Les horaires sont actualisés toutes les 50 secondes et l’information trafic toutes les deux minutes.
+Avec le serveur local démarré, ouvrir [l’accueil](http://localhost:3000/). Les écrans appellent automatiquement les routes de ce même serveur.
+
+L’attente est recalculée chaque seconde à partir des horaires reçus. Garder l’horloge de l’appareil à l’heure. Les écrans visibles interrogent les passages toutes les 100 secondes et le trafic toutes les deux minutes. Le retour sur l’onglet relance la lecture. Plusieurs écrans ouverts simultanément peuvent épuiser le quota partagé.
