@@ -11,13 +11,30 @@ function indiquer(texte) {
 
 function afficherAttentes() {
     const maintenant = Date.now();
-    const prochains = passages.filter(p => Date.parse(p.heurePassage) >= maintenant);
+
+    const prochains = passages.filter(
+        p => Date.parse(p.heurePassage) >= maintenant
+    );
+
     indiquer(prochains.length ? "" : "Aucun passage annoncé");
+
     [element("premier-passage"), element("second-passage")].forEach((champ, i) => {
-        const minutes = Math.floor((Date.parse(prochains[i]?.heurePassage) - maintenant) / 60000);
-        const valeur = prochains[i] ? (minutes || "0") : "—";
+
+        const minutes = prochains[i]
+            ? Math.max(0, Math.floor(
+                (Date.parse(prochains[i].heurePassage) - maintenant) / 60000
+            ))
+            : null;
+
+        const valeur = minutes === null ? "—" : String(minutes);
+
         champ.textContent = valeur;
-        champ.parentElement.classList.toggle("long", String(valeur).length > 1);
+
+        champ.parentElement.classList.toggle(
+            "long",
+            String(valeur).length > 1
+        );
+
         champ.nextElementSibling.hidden = !prochains[i];
     });
 }
