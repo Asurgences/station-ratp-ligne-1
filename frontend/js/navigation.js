@@ -88,6 +88,6 @@ if (element("heure")) {
         if (lien.href === location.href) lien.setAttribute("aria-current", "page");
         navigation.append(lien);
     }
-    document.querySelector(".mention").prepend(navigation);
+    document.querySelector("#ficheStation").prepend(navigation);
 }
 if (element("titre-trafic")) actualiser(afficherTrafic, 120000);
