@@ -1,6 +1,6 @@
 async function afficherPlan() {
     const liste = element("liste-stations");
-    element("direction").textContent = "Château de Vincennes";
+
     try {
         const stations = await lire("stations");
         const index = stations.findIndex(s => s.adresse === station);
@@ -8,7 +8,7 @@ async function afficherPlan() {
             liste.textContent = "Station inconnue";
             return;
         }
-        element("depart").textContent = stations[index].nom;
+        element("direction").textContent = stations[index].nom;
         const debut = Math.max(0, Math.min(index - 2, stations.length - 5));
         for (const arret of stations.slice(debut, debut + 5)) {
             const ligne = creer("div", "station-ligne");

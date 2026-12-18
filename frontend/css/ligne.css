@@ -36,3 +36,48 @@
     .station-ligne .indices { --icone: 5.6vw; gap: .55vw; }
     .position { position: absolute; left: 8vw; top: calc(50% + 6vw); }
 }
+
+/* Alignement des directions */
+.ecran-ligne .directions span:first-child {
+    justify-content: flex-start;
+}
+
+.ecran-ligne .directions span:last-child {
+    justify-content: flex-end;
+}
+
+/* Éviter les débordements de texte */
+.ecran-ligne .station-ligne {
+    min-width: 0;
+}
+
+.ecran-ligne .nom-station {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* Station sélectionnée */
+.ecran-ligne .station-active .nom-station {
+    white-space: nowrap;
+}
+
+/* Texte Vous êtes ici */
+.ecran-ligne .position {
+    white-space: nowrap;
+    margin-left: .1vw;
+}
+
+/* Correspondances à droite */
+.ecran-ligne .indices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5vw;
+    max-width: 42%;
+}
+
+.ecran-ligne .indices .indice {
+    width: var(--icone);
+    height: var(--icone);
+}
