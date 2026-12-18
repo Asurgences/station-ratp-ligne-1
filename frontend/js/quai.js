@@ -15,7 +15,7 @@ function afficherAttentes() {
     indiquer(prochains.length ? "" : "Aucun passage annoncé");
     [element("premier-passage"), element("second-passage")].forEach((champ, i) => {
         const minutes = Math.floor((Date.parse(prochains[i]?.heurePassage) - maintenant) / 60000);
-        const valeur = prochains[i] ? (minutes || "<1") : "—";
+        const valeur = prochains[i] ? (minutes || "0") : "—";
         champ.textContent = valeur;
         champ.parentElement.classList.toggle("long", String(valeur).length > 1);
         champ.nextElementSibling.hidden = !prochains[i];
