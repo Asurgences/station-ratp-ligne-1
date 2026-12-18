@@ -49,7 +49,7 @@ async function afficherQuai() {
             return indiquer("Terminus • Aucun départ dans ce sens");
         }
         // Les minutes évoluent localement entre deux lectures du flux PRIM.
-        actualiser(chargerPassages, 30000);
+        actualiser(chargerPassages, 1000000);
         setInterval(() => { if (passages.length) afficherAttentes(); }, 1000);
     } catch {
         element("nom-station").textContent = "Station indisponible";
